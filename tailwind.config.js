@@ -20,7 +20,8 @@ export default {
   		colors: {
   			primary: '#222',
   			secondary: '#6B6B6B',
-  			dark: '#000'
+  			dark: '#000',
+  			graish: '#6B6B6B',
   		},
   		backgroundImage: {
   			banner: 'linear-gradient(329deg, rgba(87, 33, 33, 0.90) 0.75%, #474747 96.85%)'

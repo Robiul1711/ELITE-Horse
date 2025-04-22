@@ -4,6 +4,7 @@ import HorseMarquee from "@/components/home/HorseMarquee";
 import ListHorse from "@/components/home/ListHorse";
 import Service from "@/components/home/Service";
 
+
 const Home = () => {
   return (
     <div className="flex flex-col gap-20">
