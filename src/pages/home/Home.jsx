@@ -13,10 +13,10 @@ const Home = () => {
   return (
     <div className="flex flex-col ">
       <Banner items={horseData} bannerText={bannerText} />
-      {/* <Service />
+      <Service />
       <Featured />
       <ListHorse />
-      <HorseMarquee /> */}
+      <HorseMarquee />
     </div>
   );
 };
