@@ -9,6 +9,12 @@ export default {
   		fontFamily: {
   			plus: 'Plus Jakarta Sans, serif'
   		},
+		  backgroundColor: {
+			'faded-gray': 'rgba(245, 245, 245, 0.4)',
+		  },
+		  backdropBlur: {
+			custom: '15px',
+		  },
   		boxShadow: {
   			custom: '0px 4px 16.2px 2px rgba(0, 0, 0, 0.20)'
   		},
