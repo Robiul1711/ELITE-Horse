@@ -31,7 +31,7 @@ export const Title30 = ({ children, className }) => {
 export const Title24 = ({ children, className }) => {
   return (
     <h2 className={`${className} text-primary font-medium text-[24px]`}>
-      {children}
+      {children} 
     </h2>
   );
 };
