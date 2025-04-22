@@ -9,6 +9,12 @@ export default {
   		fontFamily: {
   			plus: 'Plus Jakarta Sans, serif'
   		},
+		  backgroundColor: {
+			'faded-gray': 'rgba(245, 245, 245, 0.4)',
+		  },
+		  backdropBlur: {
+			custom: '15px',
+		  },
   		boxShadow: {
   			custom: '0px 4px 16.2px 2px rgba(0, 0, 0, 0.20)'
   		},
@@ -20,7 +26,8 @@ export default {
   		colors: {
   			primary: '#222',
   			secondary: '#6B6B6B',
-  			dark: '#000'
+  			dark: '#000',
+  			graish: '#6B6B6B',
   		},
   		backgroundImage: {
   			banner: 'linear-gradient(329deg, rgba(87, 33, 33, 0.90) 0.75%, #474747 96.85%)'
