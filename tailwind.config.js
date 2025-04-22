@@ -18,8 +18,8 @@ export default {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
-  			primary: '#22404B',
-  			secondary: '#5A5C5F',
+  			primary: '#222',
+  			secondary: '#6B6B6B',
   			dark: '#000'
   		},
   		backgroundImage: {
