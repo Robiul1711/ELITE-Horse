@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import Button from "../common/Button";
 import SearchArea from "./SearchArea";
+import BannerFacebook from "../common/icons/BannerFacebook";
+import BannerInsta from "../common/icons/BannerInsta";
 
 const Banner = ({ items, bannerText }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -15,7 +17,7 @@ const Banner = ({ items, bannerText }) => {
   return (
     <div className=" flex flex-col">
       <div
-        className="w-full min-h-[700px] sm:min-h-[800px]  bg-cover bg-center relative text-white transition-all duration-1000"
+        className="w-full min-h-[700px] sm:min-h-[800px]  bg-cover bg-center  text-white transition-all duration-1000 relative"
         style={{ backgroundImage: `url(${items[currentIndex]})` }}
       >
         <div className="absolute inset-0 bg-black opacity-40"></div>
@@ -48,6 +50,13 @@ const Banner = ({ items, bannerText }) => {
           </div>
         </div>
 
+        {/* socialBanner */}
+
+        <div className="absolute  bottom-10 left-36 xlg:flex hidden items-center gap-3 px-7 py-[13px] rounded-[28px] bg-[rgba(11,0,0,0.33)] backdrop-blur-[18.010753631591797px]">
+          <span className=" cursor-pointer"><BannerFacebook/></span>
+          <span className=" cursor-pointer"><BannerInsta/></span>
+        </div>
+
         {/* Dots Pagination */}
         <div className="absolute hidden sm:block xl:bottom-36 xlg:bottom-20 bottom-6 left-1/2 transform -translate-x-1/2">
           {items?.map((_, index) => (
@@ -65,15 +74,13 @@ const Banner = ({ items, bannerText }) => {
       <div className=" flex items-center justify-center w-full bg-primary py-6">
         <div className=" flex items-center gap-6">
           <p className="lg:text-[24px] sm:text-lg text-base text-[#F5F5F5] font-normal">
-            <span className=" underline inline-block">
-              491
-            </span>{" "}
+            <span className=" underline inline-block">491</span>{" "}
             <span>Horses listed</span>
           </p>
           <Button
-                name={`Advertise`}
-                className={`bg-faded-gray lg:px-[50px] px-7 lg:!py-4 py-2  backdrop-blur-custom `}
-              />
+            name={`Advertise`}
+            className={`bg-faded-gray lg:px-[50px] px-7 lg:!py-4 py-2  backdrop-blur-custom `}
+          />
         </div>
       </div>
     </div>
