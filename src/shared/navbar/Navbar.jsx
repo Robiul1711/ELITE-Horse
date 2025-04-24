@@ -30,9 +30,9 @@ const {pathname}=useLocation()
         isScrolled ? "bg-[#222]" : ""
       }`}
     >
-      <div>
+      <Link to="/">
         <img src={Logo} alt="ELITE" />
-      </div>
+      </Link>
 
       <nav className="flex items-center gap-10">
         {navlinks.map((item, index) => (

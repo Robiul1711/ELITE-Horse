@@ -13,11 +13,12 @@ const Featured = () => {
 
       {FeaturedData.map((item) => (
         <div
-          key={item.id}
-          className=" p-3 bg-[#DFDFDF] rounded-2xl  max-w-[392px] w-full"
+        key={item.id}
+        className=" p-3 bg-[#DFDFDF] rounded-2xl  max-w-[392px] w-full"
         >
+          {  console.log(item?.img[0].img)}
           <div className="relative">
-            <img src={item.img} alt="" />
+            <img src={item?.img[0].img} alt="" />
             <button className="p-[10px] bg-[#0084FF] rounded-[8px] text-white text-lg font-medium absolute bottom-0 left-0">
               {item.title}
             </button>
