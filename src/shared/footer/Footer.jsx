@@ -52,7 +52,7 @@ const Footer = () => {
         ],
       },
     ],
-    copyright: "© 2025 Elite 360. All rights reserved.",
+    copyright: "© 2025 Elite Horse Market. All rights reserved.",
   };
 
   return (
