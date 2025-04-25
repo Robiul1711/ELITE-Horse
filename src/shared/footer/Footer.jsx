@@ -1,4 +1,4 @@
-import footerLogo from "../../assets/images/footerLogo.png";
+import footerLogo from "../../assets/images/footer.png";
 import { Title18, Title24 } from "@/components/common/Title";
 import Button from "@/components/common/Button";
 import Arrow from "@/components/common/icons/Arrow";
@@ -13,23 +13,21 @@ const Footer = () => {
     logo: {
       src: footerLogo,
       alt: "Company Logo",
-      width: "w-32 md:w-40"
+      width: "",
     },
     newsletter: {
       title: "Join our newsletter",
       description: "Stay updated with the latest tax tips and platform updates",
-      placeholder: "Email address"
+      placeholder: "Email address",
     },
     sections: [
       {
         title: "Quick Links",
         links: [
-          { text: "Services", href: "/services" },
-          { text: "Browse Horse", href: "/horses" },
-          { text: "Advertising", href: "/advertising" },
-          { text: "Contact Us", href: "/contact" },
-          { text: "FAQs", href: "/faqs" }
-        ]
+          { text: "Elite Horse", href: "#" },
+          { text: "Elite Property", href: "/#" },
+          { text: "Place an ad", href: "/#" },
+        ],
       },
       {
         title: "Resources",
@@ -37,26 +35,24 @@ const Footer = () => {
           { text: "Privacy Policy", href: "/privacy" },
           { text: "Terms of Service", href: "/terms" },
           { text: "Help Center", href: "/help" },
-          { text: "FAQ", href: "/faq" }
-        ]
+          { text: "FAQ", href: "/faq" },
+        ],
       },
       {
         title: "Connect",
         contact: [
           { text: "support@Elite.com", href: "mailto:support@Elite.com" },
           { text: "1-800-XXX-XXXX", href: "tel:1800XXXXXXX" },
-          { text: "123 Main St, Suite 101, City, State, ZIP", href: "#" }
+          { text: "123 Main St, Suite 101, City, State, ZIP", href: "#" },
         ],
         social: [
           { icon: <FaFacebookF />, href: "#" },
-          { icon: <FaLinkedinIn />, href: "#" },
-          { icon: <BsTwitterX />, href: "#" },
+
           { icon: <FaInstagram />, href: "#" },
-          { icon: <RiAndroidLine />, href: "#" }
-        ]
-      }
+        ],
+      },
     ],
-    copyright: "© 2025 Elite 360. All rights reserved."
+    copyright: "© 2025 Elite 360. All rights reserved.",
   };
 
   return (
@@ -64,25 +60,29 @@ const Footer = () => {
       <div className="text-[#E2E2E2] flex flex-col lg:flex-row justify-between gap-8 md:gap-12">
         {/* Left Section */}
         <div className="space-y-[30px]">
-          <img 
-            src={footerData.logo.src} 
-            alt={footerData.logo.alt} 
-            className={footerData.logo.width} 
-          />
-          <Title24>{footerData.newsletter.title}</Title24>
-          <Title18 className="max-w-[390px] w-full">
-            {footerData.newsletter.description}
-          </Title18>
-          <div className="flex items-center gap-4">
-            <input
-              className="p-5 text-black rounded-full border border-[#6B6B6B]"
-              type="email"
-              placeholder={footerData.newsletter.placeholder}
+          <div className="  -mt-4 w-[250px] h-40 object-cover -ml-10">
+            <img
+              src={footerData.logo.src}
+              alt={footerData.logo.alt}
+              className={`  w-full h-full object-cover `}
             />
-            <Button
-              icon={<Arrow />}
-              className="bg-primary !gap-0 !p-2.5 !rounded-full flex items-center justify-center hover:rotate-45 transition-all duration-300"
-            />
+          </div>
+          <div className=" -mt-6 flex flex-col gap-6">
+            <Title24>{footerData.newsletter.title}</Title24>
+            <Title18 className="max-w-[390px] w-full">
+              {footerData.newsletter.description}
+            </Title18>
+            <div className="flex items-center gap-4">
+              <input
+                className="p-5 text-black rounded-full border border-[#6B6B6B]"
+                type="email"
+                placeholder={footerData.newsletter.placeholder}
+              />
+              <Button
+                icon={<Arrow />}
+                className="bg-primary !gap-0 !p-2.5 !rounded-full flex items-center justify-center hover:rotate-45 transition-all duration-300"
+              />
+            </div>
           </div>
         </div>
 
@@ -92,7 +92,7 @@ const Footer = () => {
             <h2 className="text-2xl text-primary font-semibold border-b border-gray-500 pb-2">
               {section.title}
             </h2>
-            
+
             {/* Links */}
             {section.links && (
               <ul className="mt-4 space-y-1 text-[#6B6B6B] text-lg">
@@ -108,13 +108,13 @@ const Footer = () => {
                 ))}
               </ul>
             )}
-            
+
             {/* Contact Info */}
             {section.contact && (
               <ul className="mt-4 space-y-1 text-[#6B6B6B] text-lg">
                 {section.contact.map((contact, contactIndex) => (
                   <li key={contactIndex}>
-                    <Link 
+                    <Link
                       href={contact.href}
                       className="hover:text-[#383636] cursor-pointer transition block"
                     >
@@ -124,7 +124,7 @@ const Footer = () => {
                 ))}
               </ul>
             )}
-            
+
             {/* Social Icons */}
             {section.social && (
               <div className="flex space-x-4 mt-4">
