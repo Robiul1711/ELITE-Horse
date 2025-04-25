@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import Logo from "@/assets/images/logo.png";
 import Button from "@/components/common/Button";
 import Favourite from "@/components/common/icons/Favourite";
 import { Title18 } from "@/components/common/Title";
-import { Link, NavLink, useLocation } from "react-router-dom";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,13 +18,28 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const isHomePage = pathname === "/";
+
   const navlinks = [
     { id: 1, title: "Elite Horse", path: "/" },
     { id: 2, title: "Elite Property", path: "/elite-property" },
     { id: 3, title: "Place an ad", path: "/place-add" },
   ];
-  const { pathname } = useLocation();
-  const isHomePage = pathname === "/";
+
+  const isActive = (path) => {
+    if (path === "/") {
+      // Elite Horse: homepage or horse-related paths
+      return pathname === "/" || pathname.startsWith("/elite-horse");
+    } else if (path === "/elite-property") {
+      // Elite Property or property search pages
+      return pathname.startsWith("/elite-property");
+    } else if (path === "/place-add") {
+      // Place an ad or similar pages
+      return pathname.startsWith("/place-add");
+    }
+    return false;
+  };
+
   return (
     <header
       className={`${
@@ -37,18 +53,16 @@ const Navbar = () => {
       </Link>
 
       <nav className="flex items-center gap-10">
-        {navlinks.map((item, index) => (
-          <NavLink
-            to={item?.path}
-            key={index}
-            className={({ isActive }) =>
-              `${
-                isActive ? "border-b-[3px] border-[#FEFEFE]" : ""
-              } text-white text-lg font-normal h-[32px]`
-            }
+        {navlinks.map((item) => (
+          <Link
+            to={item.path}
+            key={item.id}
+            className={`${
+              isActive(item.path) ? "border-b-[3px] border-[#FEFEFE]" : ""
+            } text-white text-lg font-normal h-[32px]`}
           >
-            {item?.title}
-          </NavLink>
+            {item.title}
+          </Link>
         ))}
       </nav>
 

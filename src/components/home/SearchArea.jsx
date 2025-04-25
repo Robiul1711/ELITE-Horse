@@ -67,7 +67,7 @@ const SearchArea = () => {
               filterOption={(input, option) =>
                 option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
               }
-              className="w-full !border-none !text-black !ring-0  custom-select-placeholder "
+              className="w-full !border-none !text-black !ring-0  custom-select-placeholder  custom-white-select"
             >
               {horses_for_sale?.map((city) => (
                 <Option key={city.value} value={city.value}>
@@ -76,7 +76,7 @@ const SearchArea = () => {
               ))}
             </Select>
           </div>
-          <div className="w-full !text-primary border-[1px] border-[#BABABA] p-1   rounded-lg bg-white">
+          <div className="w-full !text-primary border-[1px] border-[#BABABA] p-1   rounded-lg bg-white custom-white-select">
             <Select
               showSearch
               placeholder="Discipline"
@@ -85,7 +85,7 @@ const SearchArea = () => {
               filterOption={(input, option) =>
                 option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
               }
-              className="w-full !border-none !text-black !ring-0  custom-select-placeholder"
+              className="w-full !border-none !text-black !ring-0  custom-select-placeholder "
             >
               {discipline.map((city) => (
                 <Option key={city.value} value={city.value}>
@@ -97,7 +97,7 @@ const SearchArea = () => {
         </div>
 
         <Link
-          to="/search-results"
+          to="/elite-horse/search-results"
           type="submit"
           className=" sm:text-lg hover:bg-opacity-80 hover:shadow-lg py-1.5 xlg:py-3 px-4 font-normal w-full rounded-[100px] bg-primary transition-all duration-300 flex justify-center items-center gap-2 text-customWhite group"
         >

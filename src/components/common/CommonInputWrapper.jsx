@@ -1,6 +1,7 @@
 import { Select, Space } from "antd";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { Controller } from "react-hook-form";
 
 import { FaEye, FaEyeSlash, FaTimes } from "react-icons/fa";
 
@@ -20,10 +21,10 @@ const CommonInputWrapper = ({
   value = "",
   multiple,
 }) => {
-  const commonInputBox = ` w-full  px-4 ${
-    type === "select" ? "py-2 bg-transparent" : "py-3 bg-[#F5F5F5]"
-  } rounded-[100px] flex items-center`;
-  const commonInputField = ` w-full md:text-base  text-[14px] border-none placeholder-fadeColor outline-none bg-transparent text-primary ${
+  const commonInputBox = ` w-full  px-6 ${
+    type === "select" ? "py-2 " : "py-3 "
+  } rounded-[12px] flex items-center  border-[1px] border-[#BABABA] bg-[#DFDFDF]`;
+  const commonInputField = ` w-full   text-base border-none placeholder-[#999] outline-none bg-transparent text-primary ${
     type === "textarea" && "h-[100px]"
   } `;
 
@@ -33,12 +34,18 @@ const CommonInputWrapper = ({
     setValue(register_as, value, { shouldValidate: true });
   };
 
+  useEffect(() => {
+    if (register && register_as) {
+      register(register_as, validationRules);
+    }
+  }, [register, register_as, validationRules]);
+
   return (
-    <div className="flex flex-col gap-2  w-full">
+    <div className="flex flex-col gap-5  w-full">
       {label && (
         <label
           htmlFor={register_as}
-          className="md:text-base text-[14px] font-medium text-primary"
+          className="md:text-[20px] text-base font-medium text-primary"
         >
           {label}{" "}
           {labelStar && <span className="text-red-500">{labelStar}</span>}
@@ -86,12 +93,17 @@ const CommonInputWrapper = ({
           />
         )}
         {type === "select" && options && (
-          <Select
-            mode={multiple ? "multiple" : undefined}
-            placeholder={placeholder}
-            style={{ width: "100%" }}
-            onChange={handleChange}
-            options={options}
+          <Controller
+            name={register_as}
+            render={({ field }) => (
+              <Select
+                {...field}
+                mode={multiple ? "multiple" : undefined}
+                placeholder={placeholder}
+                style={{ width: "100%" }}
+                options={options}
+              />
+            )}
           />
         )}
         {type === "number" && (
