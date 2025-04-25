@@ -22,11 +22,13 @@ const Navbar = () => {
     { id: 2, title: "Elite Property", path: "/elite-property" },
     { id: 3, title: "Place an ad", path: "/place-add" },
   ];
-const {pathname}=useLocation()
+  const { pathname } = useLocation();
   const isHomePage = pathname === "/";
   return (
     <header
-      className={`${isHomePage ? "fixed" : "sticky bg-primary"} top-0 w-full px-[140px] py-4 flex items-center gap-6 justify-between z-50 transition-all duration-300 ${
+      className={`${
+        isHomePage ? "fixed" : "sticky bg-primary"
+      } top-0 w-full px-[140px] py-4 flex items-center gap-6 justify-between z-50 transition-all duration-300 ${
         isScrolled ? "bg-[#222]" : ""
       }`}
     >
