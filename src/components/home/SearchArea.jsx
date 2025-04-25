@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import Arrow from "../common/icons/Arrow";
 import { Select } from "antd";
+import { Link } from "react-router-dom";
 
 const SearchArea = () => {
   const { handleSubmit, setValue } = useForm();
@@ -75,7 +76,7 @@ const SearchArea = () => {
         </div>
         </div>
 
-        <button
+        <Link to="/search-results"
           type="submit"
           className=" sm:text-lg hover:bg-opacity-80 hover:shadow-lg py-1.5 xlg:py-3 px-4 font-normal w-full rounded-[100px] bg-primary transition-all duration-300 flex justify-center items-center gap-2 text-customWhite group"
         >
@@ -83,7 +84,7 @@ const SearchArea = () => {
           <span className="transition-transform duration-300 group-hover:rotate-45">
             <Arrow />
           </span>
-        </button>
+        </Link>
       </form>
     </div>
   );

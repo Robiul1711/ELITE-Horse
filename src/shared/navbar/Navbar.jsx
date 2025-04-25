@@ -3,7 +3,7 @@ import Logo from "@/assets/images/logo.png";
 import Button from "@/components/common/Button";
 import Favourite from "@/components/common/icons/Favourite";
 import { Title18 } from "@/components/common/Title";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -22,16 +22,17 @@ const Navbar = () => {
     { id: 2, title: "Elite Property", path: "/elite-property" },
     { id: 3, title: "Place an ad", path: "/place-add" },
   ];
-
+const {pathname}=useLocation()
+  const isHomePage = pathname === "/";
   return (
     <header
-      className={`fixed top-0 w-full px-[140px] py-4 flex items-center gap-6 justify-between z-50 transition-all duration-300 ${
+      className={`${isHomePage ? "fixed" : "sticky bg-primary"} top-0 w-full px-[140px] py-4 flex items-center gap-6 justify-between z-50 transition-all duration-300 ${
         isScrolled ? "bg-[#222]" : ""
       }`}
     >
-      <div>
+      <Link to="/">
         <img src={Logo} alt="ELITE" />
-      </div>
+      </Link>
 
       <nav className="flex items-center gap-10">
         {navlinks.map((item, index) => (
