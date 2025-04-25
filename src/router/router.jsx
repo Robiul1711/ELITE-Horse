@@ -1,6 +1,7 @@
 import Layout from "@/layout/Layout";
 import SignUp from "@/pages/auth/signup/SignUp";
 import Home from "@/pages/home/Home";
+import PlaceAdd from "@/pages/PlaceAdd/PlaceAdd";
 import SearchResultsPage from "@/pages/searchResultsPage/SearchResultsPage";
 import { createBrowserRouter } from "react-router-dom";
 
@@ -14,16 +15,28 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
-        path: "/search-results",
+        path: "/elite-property",
+        element: <Home />,
+      },
+      {
+        path: "/elite-property-search",
+        element: <Home />,
+      },
+      // horse serrch
+      {
+        path: "/elite-horse/search-results",
         element: <SearchResultsPage />,
       },
-     
+      {
+        path: "/place-add",
+        element: <PlaceAdd />,
+      },
     ],
   },
   {
-    path: '/signup',
-    element: <SignUp/>
-  }
+    path: "/signup",
+    element: <SignUp />,
+  },
 ]);
 
 export default router;
