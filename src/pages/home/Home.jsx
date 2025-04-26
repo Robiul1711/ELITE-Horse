@@ -9,7 +9,7 @@ import BannerImage2 from "@/assets/images/banner2.png";
 
 const Home = () => {
   const horseData =[BannerImage,BannerImage2]
-  const bannerText =["Connecting Passionate Riders with Perfect Horses","Discover, connect, and buy the perfect horse. Whether you're a seasoned rider or just starting out, Elite is here to help."]
+  const bannerText =["Find Your Future Star in Showjumping, Dressage, or Eventing.","Elite Horse Market — the marketplace dedicated to competition horses."]
   return (
     <div className="flex flex-col ">
       <Banner items={horseData} bannerText={bannerText} />

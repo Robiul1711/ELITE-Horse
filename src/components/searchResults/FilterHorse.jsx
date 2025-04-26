@@ -14,6 +14,9 @@ import {
   SexlData,
   TrainingLevelData,
 } from "../AllData";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Slider } from "antd";
 
 // FilterSection: re-usable collapsible checkbox section
 const FilterSection = ({ title, items, control }) => {
@@ -61,7 +64,8 @@ const FilterSection = ({ title, items, control }) => {
                 control={control}
                 defaultValue={false}
                 render={({ field }) => (
-                  <Checkbox
+                  <Checkbox 
+                    
                     checked={field.value}
                     onCheckedChange={field.onChange}
                   />
@@ -113,6 +117,13 @@ const FilterHorse = ({ FilterOpen, setFilterOpen }) => {
     console.log("FILTER FORM DATA:", data);
   };
 
+  const [mile, setMile] = useState([5, 250]);
+  const handleSliderChange = (value) => {
+    if (Array.isArray(value) && value.length === 2) {
+      setMile(value.sort((a, b) => a - b));
+    }
+  };
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -151,7 +162,46 @@ const FilterHorse = ({ FilterOpen, setFilterOpen }) => {
             opacity: isLocationOpen ? 1 : 0.8,
           }}
         >
-          <div className="flex flex-col gap-4 pt-2 mt-4">
+          <RadioGroup
+            defaultValue="option-one"
+            className="flex flex-col gap-4 mt-4"
+          >
+            <div className="flex flex-col items-start space-x-2">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="option-one" id="option-one" />
+                <Label htmlFor="option-one">Within</Label>
+              </div>
+              <div>
+                <Slider
+                  range
+                  min={0}
+                  max={500}
+                  value={mile}
+                  className="w-full"
+                  onChange={handleSliderChange}
+                />
+                <div className="flex gap-2 items-center justify-between mt-4">
+                  <span className="text-sm text-blue-600 font-semibold  px-8 py-2 border border-black rounded-[6px]">
+                    {mile[0]} miles
+                  </span>
+                  <span className="mx-2">to</span>
+                  <span className="text-sm text-blue-600  font-semibold  px-8 py-2 border border-black rounded-[6px]">
+                    {mile[1]} miles
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="option-two" id="option-two" />
+              <Label htmlFor="option-two">UK Only</Label>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="option-three" id="option-three" />
+              <Label htmlFor="option-three">European Union</Label>
+            </div>
+          </RadioGroup>
+
+          {/* <div className="flex flex-col gap-4 pt-2 mt-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex flex-col gap-3">
                 <label htmlFor="zip">Zip-Code</label>
@@ -213,7 +263,7 @@ const FilterHorse = ({ FilterOpen, setFilterOpen }) => {
                 </select>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
 

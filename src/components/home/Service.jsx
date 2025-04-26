@@ -7,10 +7,9 @@ const Service = () => {
   return (
     <div className="section-padding-x bg-[#F5F5F5] pt-24 pb-20">
       <TagLine>Services</TagLine>
-      <Title48 className={`mt-6`}>List Your Horse with Elite</Title48>
+      <Title48 className={`mt-6`}>List Your Horse with Elite Horse Market</Title48>
       <Title18 className={`max-w-[968px] w-full  pt-2`}>
-        the leading marketplace for competition horses, Elite Horsemarket
-        understands the needs of both buyers and sellers.
+      Elite Horse Market is the dedicated platform for competition horses — built to connect serious riders and sellers across the UK and Europe.
       </Title18>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
         {ServiceData.map((item, index) => (

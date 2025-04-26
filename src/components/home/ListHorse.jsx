@@ -6,9 +6,9 @@ const ListHorse = () => {
   return (
     <div className=' bg-[#DFDFDF] py-16'>
       <div className='flex flex-col gap-2 items-center justify-center'>
-<Title48>List Your Horse with Elite</Title48>
-<Title18 className={`max-w-[668px] w-full text-center pb-4`}>Reach a wider audience and get your horse seen by serious buyers. With our featured advertising options, your listing will stand out to the right people—quickly and effectively. Don&apos;t miss out on the opportunity to showcase your horse at its best</Title18>
-<Button name={"Get Started with Advertising"} className={'bg-primary px-10'}/>
+<Title48>List Your Horse with Elite Horse Market</Title48>
+<Title18 className={`max-w-[668px] w-full text-center pb-4`}>The best place to advertise your competition horse. Elite Horse Market is dedicated to showjumping, dressage, and eventing horses. With advanced tools and filters, your listing reaches the right buyers. Our platform attracts quality enquiries for successful sales.</Title18>
+<Button name={"Advertise Your Horse"} className={'bg-primary px-10'}/>
       </div>
     </div>
   )

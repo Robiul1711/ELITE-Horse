@@ -12,6 +12,9 @@ import HeartIcon from "../common/icons/HeartIcon";
 import LocationIcon from "../common/icons/LocationIcon";
 import ReactPaginate from "react-paginate";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import BlackHeart from "../common/icons/BlackHeart";
+import StarBlack from "../common/icons/StarBlack";
+import { Link } from "react-router-dom";
 
 const HorseCardSection = () => {
   const [pageNumber, setPageNumber] = React.useState(0);
@@ -52,66 +55,90 @@ const HorseCardSection = () => {
             <div key={index} className="bg-[#DFDFDF] rounded-[24px] p-4 md:p-8">
               <div className="flex flex-col lg:flex-row w-full gap-6">
                 {/* Image Gallery Section */}
-                <div className="flex flex-col lg:flex-row-reverse gap-4">
-                  {/* Thumbnail Swiper */}
-                  <div className="lg:w-[80px] h-[320px]">
-                    <Swiper
-                      onSwiper={setLocalThumbsSwiper}
-                      spaceBetween={10}
-                      slidesPerView={3}
-                      direction="vertical"
-                      watchSlidesProgress
-                      freeMode
-                      className="h-full cursor-pointer"
-                      modules={[Thumbs]}
-                    >
-                      {item?.img?.map((image) => (
-                        <SwiperSlide key={image.id}>
-                          <img
-                            src={image.img}
-                            alt={`Thumbnail ${image.id}`}
-                            className="w-full h-full object-cover rounded-md border hover:border-black"
-                          />
-                        </SwiperSlide>
-                      ))}
-                    </Swiper>
-                  </div>
+                <div className="">
+                  <div className="flex flex-col lg:flex-row-reverse gap-1">
+                    {/* Thumbnail Swiper */}
+                    <div className="lg:w-[110px] h-[320px]">
+                      <Swiper
+                        onSwiper={setLocalThumbsSwiper}
+                        spaceBetween={10}
+                        slidesPerView={3}
+                        direction="vertical"
+                        watchSlidesProgress
+                        freeMode
+                        className="h-full cursor-pointer"
+                        modules={[Thumbs]}
+                      >
+                        {item?.img?.map((image) => (
+                          <SwiperSlide key={image.id}>
+                            <img
+                              src={image.img}
+                              alt={`Thumbnail ${image.id}`}
+                              className="w-full h-full object-cover rounded-tr-md  border hover:border-black"
+                            />
+                          </SwiperSlide>
+                        ))}
+                      </Swiper>
+                      <div
+                        className={`${
+                          item.featured ? "bg-banner2" : "bg-[#EAEAEA]"
+                        } p-1 max-h-[90px] h-full flex items-center justify-center rounded-br-xl`}
+                      >
+                        {item.featured && (
+                          <h1 className="text-[17px] flex font-medium">
+                            <StarBlack /> Featured
+                          </h1>
+                        )}
+                      </div>
+                    </div>
 
-                  {/* Main Swiper */}
-                  <div className="w-full lg:w-[500px] relative">
-                    <Swiper
-                      navigation={{
-                        nextEl: `.swiper-button-next-${index}`,
-                        prevEl: `.swiper-button-prev-${index}`,
-                      }}
-                      modules={[Navigation, Pagination, Thumbs]}
-                      thumbs={{ swiper: localThumbsSwiper }}
-                      pagination={{
-                        clickable: true,
-                        el: `.swiper-pagination-${index}`,
-                      }}
-                      loop={false}
-                      className="w-full h-[300px] sm:h-[400px] md:h-[320px] rounded-2xl"
-                    >
-                      {item?.img?.map((image) => (
-                        <SwiperSlide key={image.id}>
-                          <img
-                            src={image.img}
-                            className="w-full h-full object-cover rounded-2xl"
-                            alt={`Horse ${image.id}`}
-                          />
-                        </SwiperSlide>
-                      ))}
+                    {/* Main Swiper */}
+                    <div className="w-full lg:w-[500px] relative">
+                      <Swiper
+                        navigation={{
+                          nextEl: `.swiper-button-next-${index}`,
+                          prevEl: `.swiper-button-prev-${index}`,
+                        }}
+                        modules={[Navigation, Pagination, Thumbs]}
+                        thumbs={{ swiper: localThumbsSwiper }}
+                        pagination={{
+                          clickable: true,
+                          el: `.swiper-pagination-${index}`,
+                        }}
+                        loop={false}
+                        className="w-full h-[300px] sm:h-[400px] md:h-[320px] "
+                      >
+                        {item?.img?.map((image) => (
+                          <SwiperSlide key={image.id}>
+                            <img
+                              src={image.img}
+                              className="w-full h-full object-cover "
+                              alt={`Horse ${image.id}`}
+                            />
+                          </SwiperSlide>
+                        ))}
+                        <div
+                          className={`swiper-pagination-${index} !bottom-2`}
+                        ></div>
+                        <div
+                          className={`swiper-button-next-${index} absolute top-1/2 right-0 z-10 cursor-pointer !text-black after:text-xl`}
+                        ></div>
+                        <div
+                          className={`swiper-button-prev-${index} absolute top-1/2 left-0 z-10 cursor-pointer !text-black after:text-xl`}
+                        ></div>
+                      </Swiper>
+
                       <div
-                        className={`swiper-pagination-${index} !bottom-2`}
-                      ></div>
-                      <div
-                        className={`swiper-button-next-${index} absolute top-1/2 right-0 z-10 cursor-pointer !text-black after:text-xl`}
-                      ></div>
-                      <div
-                        className={`swiper-button-prev-${index} absolute top-1/2 left-0 z-10 cursor-pointer !text-black after:text-xl`}
-                      ></div>
-                    </Swiper>
+                        className={`${
+                          item?.featured ? "bg-banner2" : "bg-[#EAEAEA]"
+                        } p-5 max-h-[90px] h-full flex flex-col rounded-bl-xl`}
+                      >
+                        <h1 className="text-[23px] font-bold">
+                          {item.price} USD
+                        </h1>
+                        <p className="text-[#4E4E4E]">Guide Price</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -125,17 +152,17 @@ const HorseCardSection = () => {
                       </div>
                     </div>
                     <Title30>{item.name}</Title30>
-                    <Title18 className="flex items-center gap-1.5">
+                    <Title18 className="flex flex-wrap items-center gap-1.5">
                       <span>{item.category}</span>,<span>{item.age}</span>,
                       <span>{item.height}</span>,<span>{item.color}</span>
                     </Title18>
                     <p className="text-secondary">{item.description}</p>
                     <div className="flex items-center justify-between w-full">
-                      <button className="bg-black text-white px-8 py-2 rounded-full">
+                      <Link to='/proffesional-details' className="bg-black text-white px-20 py-2 rounded-full">
                         View Details
-                      </button>
-                      <button className="flex gap-1 text-black bg-[#F5F5F5] justify-center items-center px-3 py-2 rounded-full">
-                        <HeartIcon />
+                      </Link>
+                      <button className="flex gap-1 text-black bg-[#F5F5F5] justify-center items-center px-3.5 py-1.5 font-medium rounded-full">
+                        <BlackHeart />
                         Save
                       </button>
                     </div>

@@ -30,7 +30,8 @@ export default {
   			graish: '#6B6B6B',
   		},
   		backgroundImage: {
-  			banner: 'linear-gradient(329deg, rgba(87, 33, 33, 0.90) 0.75%, #474747 96.85%)'
+  			banner: 'linear-gradient(329deg, rgba(87, 33, 33, 0.90) 0.75%, #474747 96.85%)',
+			banner2:"var(--gold, linear-gradient(95deg, #DA8207 -0.22%, #DD9318 17.38%, #FFCB3C 49.31%, #E39C1E 83.4%, #FBC63A 103.44%))"
   		},
   		screens: {
   			xs: '390px',
