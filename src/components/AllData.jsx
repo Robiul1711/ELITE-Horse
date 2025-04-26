@@ -24,6 +24,7 @@ export const FeaturedData = [
       }
     ],
     icon: <HeartIcon />,
+    featured: true,
     title: "for Sale",
     location: "Kent, UK",
     price: "£15,000",
@@ -56,39 +57,7 @@ export const FeaturedData = [
       }
     ],
     icon: <HeartIcon />,
-    title: "for Sale",
-    location: "Kent, UK",
-    price: "£15,000",
-    name: "Desperado – Elite Dressage Gelding, 8 Years Old",
-    category: "Show Jumping",
-    age: "7 Years Old",
-    height: "16.1hh",
-    color: "Bay",
-    action: "View Details",
-    description:"This versatile mare has carried flags in parades and participated in pleasure flag drills in the arena. She has also been ridden occasionally on the barrel pattern and entered every speed event at play days. "
-
-  },
-  {
-    id: 1,
-    img: [
-      {
-        id: 1,
-        img: featured,
-      },
-      {
-        id: 2,
-        img: featured,
-      },
-      {
-        id: 3,
-        img: featured,
-      },
-      {
-        id: 4,
-        img: featured,
-      }
-    ],
-    icon: <HeartIcon />,
+    featured: false ,
     title: "for Sale",
     location: "Kent, UK",
     price: "£15,000",
@@ -122,6 +91,7 @@ export const FeaturedData = [
       }
     ],
     icon: <HeartIcon />,
+    featured: false,
     title: "for Sale",
     location: "Kent, UK",
     price: "£15,000",
@@ -155,6 +125,7 @@ export const FeaturedData = [
       }
     ],
     icon: <HeartIcon />,
+    featured: true,
     title: "for Sale",
     location: "Kent, UK",
     price: "£15,000",
@@ -188,6 +159,7 @@ export const FeaturedData = [
       }
     ],
     icon: <HeartIcon />,
+    featured: true,
     title: "for Sale",
     location: "Kent, UK",
     price: "£15,000",
@@ -221,6 +193,7 @@ export const FeaturedData = [
       }
     ],
     icon: <HeartIcon />,
+    featured: true,
     title: "for Sale",
     location: "Kent, UK",
     price: "£15,000",
@@ -254,6 +227,41 @@ export const FeaturedData = [
       }
     ],
     icon: <HeartIcon />,
+    featured: true,
+    title: "for Sale",
+    location: "Kent, UK",
+    price: "£15,000",
+    name: "Desperado – Elite Dressage Gelding, 8 Years Old",
+    category: "Show Jumping",
+    age: "7 Years Old",
+    height: "16.1hh",
+    color: "Bay",
+    action: "View Details",
+    description:"This versatile mare has carried flags in parades and participated in pleasure flag drills in the arena. She has also been ridden occasionally on the barrel pattern and entered every speed event at play days. "
+
+  },
+  {
+    id: 1,
+    img: [
+      {
+        id: 1,
+        img: featured,
+      },
+      {
+        id: 2,
+        img: featured,
+      },
+      {
+        id: 3,
+        img: featured,
+      },
+      {
+        id: 4,
+        img: featured,
+      }
+    ],
+    icon: <HeartIcon />,
+    featured: true,
     title: "for Sale",
     location: "Kent, UK",
     price: "£15,000",
@@ -276,9 +284,9 @@ export const ServiceData = [
     id: 1,
     img: service1,
     icon: <Arrow />,
-    title: "For Elite Buyers",
+    title: "For Sellers",
     description:
-      "For those who demand the best. At Elite, we connect you with top-tier horses and trusted sellers. Whether you're looking for a competitive partner or your next champion, discover a curated selection of quality horses—quickly and easily.",
+      "Elite Horse Market is a dedicated platform connecting you with the right buyers. Exclusively for competition horses — showjumpers, dressage, and eventers — we offer enhanced tools to help you list professionally and attract serious, motivated buyers.",
   },
   {
     id: 2,

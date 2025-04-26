@@ -45,11 +45,11 @@ const SearchArea = () => {
     <div className="lg:mt-10 xl:mr-[148px] flex flex-col gap-6  xlg:w-[566px] xl:mt-[300px] xl:mb-[100px] p-4 lg:p-6 rounded-[32px] border border-fadeColor bg-gray-900 bg-opacity-40 backdrop-blur-lg">
       <div className="px-6 border-l-[1px] border-customWhite flex flex-col gap-4">
         <p className="text-customWhite text-[24px] xl:text-[30px] font-medium">
-          Find Your Perfect Horse
+        Find Your Competition Horse
         </p>
         <p className="text-customWhite text-sm lg:text-base lg:leading-8 font-normal">
-          Select your preferences and let us do the rest. Start your journey
-          with Elite in just a few clicks.
+        Select your preferences to find what you’re looking for.
+
         </p>
       </div>
 

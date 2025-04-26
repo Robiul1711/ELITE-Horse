@@ -23,7 +23,7 @@ const Banner = ({ items, bannerText }) => {
         <div className="absolute inset-0 bg-black opacity-40"></div>
 
         <div className="flex flex-col xlg:flex-row px-4  sm:px-8 xl:px-0 items-center justify-center gap-5 xl:gap-8 xl:py-24 xlg:py-48  sm:pt-32 pt-20 xl:justify-between w-full relative">
-          <div className="xl:ml-[140px]  max-w-[646px] flex flex-col xl:gap-[50px] text-center xl:text-left  ">
+          <div className="xl:ml-[140px]  max-w-[746px] flex flex-col xl:gap-[50px] text-center xl:text-left  ">
             <div className="flex flex-col gap-4">
               <h1 className="text-[#F5F5F5] font-bold text-[22px] sm:text-[32px] lg:text-[40px] xl:text-[64px] xlg:text-[56px] leading-tight">
                 {bannerText[0]}
