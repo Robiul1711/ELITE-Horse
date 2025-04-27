@@ -2,6 +2,7 @@ import HorseCard from '@/components/home/HorseCard'
 import Description from '@/components/proffesionalDetails/Description'
 import LocationSection from '@/components/proffesionalDetails/LocationSection'
 import OtherAds from '@/components/proffesionalDetails/OtherAds'
+import PedigreeChart from '@/components/proffesionalDetails/PedigreeChart'
 import RightDetails from '@/components/proffesionalDetails/RightDetails'
 import SwiperVideo from '@/components/proffesionalDetails/SwiperVideo'
 import React from 'react'
@@ -20,7 +21,9 @@ const ProffesionalDetalPage = () => {
 </div>
 
       </div>
-
+<div>
+  <PedigreeChart/>
+</div>
 <div>
   <LocationSection/>
 </div>
