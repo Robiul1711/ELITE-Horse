@@ -24,16 +24,21 @@ const RightDetails = () => {
   const [isBookmarked, setIsBookmarked] = useState(false);
 
   const handleBookmark = () => {
-    setIsBookmarked(prev => {
+    setIsBookmarked((prev) => {
       const newState = !prev;
+  
+      // Only trigger notification after the state update
       if (newState) {
         toast.success('Saved successfully!');
       } else {
         toast.error('Removed from saved!');
       }
+  
+      // Return the new state
       return newState;
     });
   };
+  
   return (
     <div className="flex flex-col gap-10 max-w-[530px] w-full">
 

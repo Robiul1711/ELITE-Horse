@@ -5,7 +5,7 @@ import { BiSolidSearch } from "react-icons/bi";
 import { FaHeart } from "react-icons/fa6";
 import { BiSolidSpreadsheet } from "react-icons/bi";
 import { FaUser } from "react-icons/fa";
-import { Menu } from 'lucide-react'; // (optional if needed)
+import { ChevronLeft, ChevronRight } from 'lucide-react'; // Using Lucide React for arrow icons
 
 const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(true);
@@ -15,14 +15,24 @@ const Sidebar = () => {
   };
 
   return (
-    <div className={` bg-[#6B6B6B]/40 text-[#6B6B6B] shadow-lg transition-all duration-300 ${isOpen ? "w-80" : "w-20"} overflow-hidden`}>
+    <div className={`h-screen bg-[#6B6B6B]/40 text-[#6B6B6B] shadow-lg transition-all duration-300 ${isOpen ? "w-80" : "w-20"} overflow-hidden`}>
       
-      {/* Toggle Dashboard Button */}
+      {/* Dashboard & Toggle Button */}
       <div>
-        <button onClick={toggleSidebar} className={`flex items-center gap-4 p-3 text-lg w-full mt-10 transition-all duration-300 ${isOpen ? 'pl-10' : 'justify-center'}`}>
-          <AiFillHome className="text-2xl" />
-          <span className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${isOpen ? "opacity-100 max-w-[180px]" : "opacity-0 max-w-0"}`}>
-            Dashboard
+        <button 
+          onClick={toggleSidebar} 
+          className={`flex items-center justify-between p-3 text-lg w-full mt-10 transition-all duration-300 ${isOpen ? 'pl-10' : 'justify-center'}`}
+        >
+          <div className="flex items-center gap-4">
+            <AiFillHome className="text-2xl" />
+            <span className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${isOpen ? "opacity-100 max-w-[180px]" : "opacity-0 max-w-0"}`}>
+              Dashboard
+            </span>
+          </div>
+          
+          {/* Arrow icon */}
+          <span className={`transition-transform duration-300 `}>
+            {isOpen ? <ChevronLeft size={24} /> : <ChevronRight size={24} />}
           </span>
         </button>
       </div>

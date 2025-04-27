@@ -23,7 +23,7 @@ export const FeaturedData = [
         img: featured,
       }
     ],
-    icon: <HeartIcon />,
+    icon: <HeartIcon  />,
     featured: true,
     title: "for Sale",
     location: "Kent, UK",
