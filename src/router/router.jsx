@@ -3,6 +3,8 @@ import SavedAds from "@/components/dashboard/SavedAds";
 import SavedSearch from "@/components/dashboard/SavedSearch";
 import DadhboardLayout from "@/layout/DadhboardLayout";
 import Layout from "@/layout/Layout";
+import Seller from "@/pages/auth/seller/Seller";
+import SignIn from "@/pages/auth/signin/SignIn";
 import SignUp from "@/pages/auth/signup/SignUp";
 import Home from "@/pages/home/Home";
 import PlaceAdd from "@/pages/PlaceAdd/PlaceAdd";
@@ -50,6 +52,14 @@ const router = createBrowserRouter([
   {
     path: "/signup",
     element: <SignUp />,
+  },
+  {
+    path: "/signin",
+    element: <SignIn />,
+  },
+  {
+    path: "/seller",
+    element: <Seller />
   },
   {
     path: "/dashboard",
