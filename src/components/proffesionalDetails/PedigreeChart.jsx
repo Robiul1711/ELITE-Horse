@@ -2,7 +2,7 @@ import React from "react";
 
 export default function PedigreeChart() {
   return (
-    <div className="p-6 rounded-xl border bg-white w-full">
+    <div className="p-6 rounded-xl border bg-white w-full ">
 
 
       <div className="flex">
