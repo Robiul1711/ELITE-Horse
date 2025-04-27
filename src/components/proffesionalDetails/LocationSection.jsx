@@ -3,6 +3,7 @@ import { Title18, Title20, Title24, Title30 } from "../common/Title";
 import { GoogleMap, LoadScript } from "@react-google-maps/api";
 import sellerLogo from "@/assets/images/sellerLogo.png";
 import { Mail, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
 const LocationSection = () => {
   const containerStyle = {
     width: "100%",
@@ -38,7 +39,7 @@ const LocationSection = () => {
           <div className="flex flex-col items-center gap-3">
             <Title20 className="flex items-center gap-2"><Phone/> 123-456-789</Title20>
             <Title20 className="flex items-center gap-2"><Mail/> Smithmrs@gmail.com</Title20>
-            <Title20 className="underline"> View Professional Profile</Title20>
+            <Link to={"/profile"} className="underline text-primary font-medium text-[20px]"> View Professional Profile</Link>
             
           </div>
         </div>

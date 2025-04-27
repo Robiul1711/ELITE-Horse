@@ -5,6 +5,10 @@ import { Bookmark, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { FaBookmark , FaRegBookmark} from "react-icons/fa6";
 import toast, { Toaster } from "react-hot-toast";
+import { FaTwitter } from "react-icons/fa";
+import { FaFacebookF } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
+import { ImWhatsapp } from "react-icons/im";
 const RightDetails = () => {
   const [showNumber, setShowNumber] = useState(false);
   const phoneNumber = '01778571951'; // Replace with actual number
@@ -32,10 +36,7 @@ const RightDetails = () => {
   };
   return (
     <div className="flex flex-col gap-10 max-w-[530px] w-full">
-      <Toaster
-  position="top-center"
-  reverseOrder={false}
-/>
+
       {/* Top Info */}
       <div className="space-y-1.5">
         <p className="text-secondary text-xl">
@@ -105,12 +106,13 @@ const RightDetails = () => {
   </p>
   <div className="flex items-center justify-between flex-wrap">
     {[
-      { label: "Twitter", icon: "" },
-      { label: "Instagram", icon: "" },
-      { label: "Facebook", icon: "" },
-      { label: "Whatsapp", icon: "" },
+      { label: "Twitter", icon:<FaTwitter /> },
+      { label: "Instagram", icon: <FaFacebookF /> },
+      { label: "Facebook", icon: <FaInstagram /> },
+      { label: "Whatsapp", icon: <ImWhatsapp /> },
     ].map((item, index) => (
-      <Link key={index} className="text-primary text-lg mt-10 ">
+      <Link key={index} className="text-primary text-lg mt-10 flex flex-col items-center gap-2 ">
+      <button className="bg-black text-white p-2 rounded-full border-primary border hover:bg-white duration-300 hover:text-black">{item.icon}</button>  
         {item.label}
       </Link>
     ))}

@@ -1,0 +1,196 @@
+import React, { useState } from "react";
+import { Title18, Title30, Title48 } from "../common/Title";
+import Button from "../common/Button";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination, Thumbs } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import "swiper/css/thumbs";
+import { FeaturedData } from "../AllData";
+import LocationIcon from "../common/icons/LocationIcon";
+import ReactPaginate from "react-paginate";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import StarBlack from "../common/icons/StarBlack";
+import { Link } from "react-router-dom";
+const MyAds = () => {
+      const [pageNumber, setPageNumber] = useState(0);
+      const itemsPerPage = 4;
+    const pagesVisited = pageNumber * itemsPerPage;
+      const displayItems = FeaturedData.slice(
+        pagesVisited,
+        pagesVisited + itemsPerPage
+      );
+    
+      const pageCount = Math.ceil(FeaturedData.length / itemsPerPage);
+    
+      const changePage = ({ selected }) => {
+        setPageNumber(selected);
+      };
+    
+  return (
+    <div>
+          <Title48 >My ads</Title48>
+          <div className='flex justify-between items-center my-6'>
+          <p className="text-secondary text-xl">
+          Posted on : <span className="text-primary">3 March 2025</span>
+            </p>
+            <div className='flex gap-4 items-center'>
+              <button className='text-2xl'>Edit</button>
+              <span className='w-0.5 h-4 bg-secondary'></span>
+              <button className='text-2xl'>Delete</button>
+            </div>
+          </div>
+          
+      <div className="flex flex-col gap-5">
+        {displayItems.map((item, index) => {
+          const [localThumbsSwiper, setLocalThumbsSwiper] = useState(null);
+
+          return (
+            <div key={index} className="bg-[#DFDFDF] rounded-[24px] p-4 md:p-8">
+              <div className="flex flex-col lg:flex-row w-full gap-6">
+                {/* Image Gallery Section */}
+                <div className="">
+                  <div className="flex flex-col lg:flex-row-reverse gap-1">
+                    {/* Thumbnail Swiper */}
+                    <div className="lg:w-[110px] h-[320px]">
+                      <Swiper
+                        onSwiper={setLocalThumbsSwiper}
+                        spaceBetween={10}
+                        slidesPerView={3}
+                        direction="vertical"
+                        watchSlidesProgress
+                        freeMode
+                        className="h-full cursor-pointer"
+                        modules={[Thumbs]}
+                      >
+                        {item?.img?.map((image) => (
+                          <SwiperSlide key={image.id}>
+                            <img
+                              src={image.img}
+                              alt={`Thumbnail ${image.id}`}
+                              className="w-full h-full object-cover rounded-tr-md  border hover:border-black"
+                            />
+                          </SwiperSlide>
+                        ))}
+                      </Swiper>
+                      <div
+                        className={`${
+                          item.featured ? "bg-banner2" : "bg-[#EAEAEA]"
+                        } p-1 max-h-[90px] h-full flex items-center justify-center rounded-br-xl`}
+                      >
+                        {item.featured && (
+                          <h1 className="text-[17px] flex font-medium">
+                            <StarBlack /> Featured
+                          </h1>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Main Swiper */}
+                    <div className="w-full lg:w-[600px] relative">
+                      <Swiper
+                        navigation={{
+                          nextEl: `.swiper-button-next-${index}`,
+                          prevEl: `.swiper-button-prev-${index}`,
+                        }}
+                        modules={[Navigation, Pagination, Thumbs]}
+                        thumbs={{ swiper: localThumbsSwiper }}
+                        pagination={{
+                          clickable: true,
+                          el: `.swiper-pagination-${index}`,
+                        }}
+                        loop={false}
+                        className="w-full h-[300px] sm:h-[400px] md:h-[320px] "
+                      >
+                        {item?.img?.map((image) => (
+                          <SwiperSlide key={image.id}>
+                            <img
+                              src={image.img}
+                              className="w-full h-full object-cover "
+                              alt={`Horse ${image.id}`}
+                            />
+                          </SwiperSlide>
+                        ))}
+                        <div
+                          className={`swiper-pagination-${index} !bottom-2`}
+                        ></div>
+                        <div
+                          className={`swiper-button-next-${index} absolute top-1/2 right-0 z-10 cursor-pointer !text-black after:text-xl`}
+                        ></div>
+                        <div
+                          className={`swiper-button-prev-${index} absolute top-1/2 left-0 z-10 cursor-pointer !text-black after:text-xl`}
+                        ></div>
+                      </Swiper>
+
+                      <div
+                        className={`${
+                          item?.featured ? "bg-banner2" : "bg-[#EAEAEA]"
+                        } p-5 max-h-[90px] h-full flex flex-col rounded-bl-xl`}
+                      >
+                        <h1 className="text-[23px] font-bold">
+                          {item.price} USD
+                        </h1>
+                        <p className="text-[#4E4E4E]">Guide Price</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Details Section */}
+                <div className="">
+                  <div className="mt-3.5 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1">
+                        <LocationIcon />
+                        <Title18>{item.location}</Title18>
+                      </div>
+                    </div>
+                    <Title30>{item.name}</Title30>
+                    <Title18 className="flex flex-wrap items-center gap-1.5">
+                      <span>{item.category}</span>,<span>{item.age}</span>,
+                      <span>{item.height}</span>,<span>{item.color}</span>
+                    </Title18>
+                    <p className="text-secondary">{item.description}</p>
+                    <div className="flex items-center justify-between w-full ">
+                        <div className="flex flex-col gap-3">
+                            <p className="p-3 bg-[#B4B4B4] text-white rounded-xl">Advert Views : - 2033 People</p>
+                            <p className="p-3 text-[#B4B4B4] bg-white rounded-xl">Expiry Date : - 10/05/25</p>
+                        </div>
+                      <Link to='/proffesional-details' className="bg-black text-white px-20 py-2.5 rounded-full">
+                      Boost Add
+                      </Link>
+                    
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          );
+        })}
+      </div>
+            {/* Pagination */}
+            <div className="flex mt-10">
+        <ReactPaginate
+          breakLabel="..."
+          nextLabel={<ChevronsRight className="w-5 h-5" />}
+          previousLabel={<ChevronsLeft className="w-5 h-5" />}
+          pageCount={pageCount}
+          pageRangeDisplayed={3}
+          marginPagesDisplayed={1}
+          onPageChange={changePage}
+          containerClassName="flex items-center gap-1 md:gap-3"
+          previousClassName="md:px-3 px- py-2 text-sm font-medium text-gray-700 bg-white border border-black rounded-md cursor-pointer xxs:block hidden"
+          nextClassName="md:px-3 px- py-2 text-sm font-medium text-gray-700 bg-white border border-black rounded-md cursor-pointer xxs:block hidden"
+          activeLinkClassName="font-[700] bg-black rounded-lg text-white border-none"
+          disabledClassName="bg-none cursor-not-allowed"
+          breakClassName="md:px-4 px-2 py-2 text-sm font-medium text-gray-700"
+          pageLinkClassName=" w-[42px] h-[42px] border-[1px] border-primary flex justify-center items-center text-primary rounded-lg"
+        />
+      </div>
+        </div>
+  )
+}
+
+export default MyAds

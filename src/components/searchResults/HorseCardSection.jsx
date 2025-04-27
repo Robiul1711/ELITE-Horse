@@ -15,6 +15,7 @@ import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import BlackHeart from "../common/icons/BlackHeart";
 import StarBlack from "../common/icons/StarBlack";
 import { Link } from "react-router-dom";
+import SaveSearch from "./SaveSearch";
 
 const HorseCardSection = () => {
   const [pageNumber, setPageNumber] = React.useState(0);
@@ -41,10 +42,8 @@ const HorseCardSection = () => {
           {Math.min(pagesVisited + itemsPerPage, FeaturedData.length)} of{" "}
           {FeaturedData.length} results
         </Title18>
-        <Button
-          name={"Save this search"}
-          className="px-14 bg-black text-white w-full md:w-auto"
-        />
+     <SaveSearch/>
+
       </div>
 
       <div className="flex flex-col gap-5">
