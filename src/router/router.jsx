@@ -3,6 +3,7 @@ import SavedAds from "@/components/dashboard/SavedAds";
 import SavedSearch from "@/components/dashboard/SavedSearch";
 import DadhboardLayout from "@/layout/DadhboardLayout";
 import Layout from "@/layout/Layout";
+import Ads from "@/pages/ads/Ads";
 import Seller from "@/pages/auth/seller/Seller";
 import SignIn from "@/pages/auth/signin/SignIn";
 import SignUp from "@/pages/auth/signup/SignUp";
@@ -47,6 +48,10 @@ const router = createBrowserRouter([
         path: "/profile",
         element: <ProfilePage />,
       },
+      {
+        path: "/ads",
+        element: <Ads/>
+      }
     ],
   },
   {
