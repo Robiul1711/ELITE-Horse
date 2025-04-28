@@ -132,12 +132,12 @@ const SignUp = () => {
                         </div>
 
                         {/* Submit Button */}
-                        <button
+                        <Link to={'/seller'}
                             type='submit'
-                            className="py-3 transition-all delay-100 duration-300 bg-black hover:bg-gray-800 text-white rounded-3xl w-full text-lg"
+                            className="py-3 transition-all delay-100 duration-300 text-center bg-black hover:bg-gray-800 text-white rounded-3xl w-full text-lg"
                         >
                             Sign Up
-                        </button>
+                        </Link>
                     </form>
 
                     {/* Sign In Section */}

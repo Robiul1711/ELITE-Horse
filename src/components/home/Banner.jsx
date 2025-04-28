@@ -38,7 +38,7 @@ const Banner = ({ items, bannerText }) => {
                 name={`Browse Listings`}
                 className={`bg-primary lg:px-[50px] px-7 lg:!py-4 py-2`}
               />
-              <Button
+              <Button path={"/signup"}
                 name={`Create Account`}
                 className={`bg-faded-gray lg:px-[50px] px-7 lg:!py-4 py-2  backdrop-blur-custom `}
               />

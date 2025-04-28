@@ -121,7 +121,7 @@ const Navbar = () => {
           <Title18 className="text-white">Saved</Title18>
         </Link>
 
-        <Button className="hidden xs:block px-5 " name="Log In" />
+        <Button path={"/signin"} className="hidden xs:block px-5 " name="Log In" />
       </div>
 
       {/* Dark Overlay when sidebar open */}
