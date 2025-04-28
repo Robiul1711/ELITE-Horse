@@ -31,7 +31,7 @@ const SavedAds = () => {
     
   return (
     <div>
-          <Title48 className={` mb-6`}>Saved ads</Title48>
+          <Title48 className={`mb-4 lg:mb-6`}>Saved ads</Title48>
     
           
       <div className="flex flex-col gap-5">
@@ -39,124 +39,143 @@ const SavedAds = () => {
           const [localThumbsSwiper, setLocalThumbsSwiper] = useState(null);
 
           return (
-            <div key={index} className="bg-[#DFDFDF] rounded-[24px] p-4 md:p-8">
-              <div className="flex flex-col lg:flex-row w-full gap-6">
-                {/* Image Gallery Section */}
-                <div className="">
-                  <div className="flex flex-col lg:flex-row-reverse gap-1">
-                    {/* Thumbnail Swiper */}
-                    <div className="lg:w-[110px] h-[320px]">
-                      <Swiper
-                        onSwiper={setLocalThumbsSwiper}
-                        spaceBetween={10}
-                        slidesPerView={3}
-                        direction="vertical"
-                        watchSlidesProgress
-                        freeMode
-                        className="h-full cursor-pointer"
-                        modules={[Thumbs]}
-                      >
-                        {item?.img?.map((image) => (
-                          <SwiperSlide key={image.id}>
-                            <img
-                              src={image.img}
-                              alt={`Thumbnail ${image.id}`}
-                              className="w-full h-full object-cover rounded-tr-md  border hover:border-black"
-                            />
-                          </SwiperSlide>
-                        ))}
-                      </Swiper>
-                      <div
-                        className={`${
-                          item.featured ? "bg-banner2" : "bg-[#EAEAEA]"
+            <div key={index} className="bg-[#DFDFDF] rounded-3xl p-4 md:p-6 lg:p-8">
+            <div className="flex flex-col xl:flex-row w-full gap-6">
+              {/* Image Gallery Section - Now takes full width in column layout */}
+              <div className="w-full xl:w-[55%]">
+                <div className="flex flex-col-reverse lg:flex-row-reverse gap-1 h-full">
+                  {/* Thumbnail Swiper */}
+                  <div className="w-full lg:w-[20%]   lg:h-[320px]">
+                    <Swiper
+                      onSwiper={setLocalThumbsSwiper}
+                      spaceBetween={10}
+                      slidesPerView={3}
+
+                      watchSlidesProgress
+                      freeMode
+                      className="h-full cursor-pointer"
+                      modules={[Thumbs]}
+                      breakpoints={{
+                        // When the screen width is smaller than 768px (on small screens)
+                        768: {
+                          direction: 'horizontal',  // Change to horizontal for smaller screens
+                          slidesPerView: 3,         // Keep 3 slides visible
+                        },
+
+                        1024: {
+                          direction: 'vertical',  // Change to horizontal for smaller screens
+                          slidesPerView: 3,         // Keep 3 slides visible
+                        },
+                      }}
+                    >
+                      {item?.img?.map((image) => (
+                        <SwiperSlide key={image.id}>
+                          <img
+                            src={image.img}
+                            alt={`Thumbnail ${image.id}`}
+                            className="w-full h-full object-cover rounded-tr-md border hover:border-black"
+                          />
+                        </SwiperSlide>
+                      ))}
+                    </Swiper>
+                    <div
+                      className={`${item.featured ? "bg-banner2" : "bg-[#EAEAEA]"
                         } p-1 max-h-[90px] h-full flex items-center justify-center rounded-br-xl`}
-                      >
-                        {item.featured && (
-                          <h1 className="text-[17px] flex font-medium">
-                            <StarBlack /> Featured
-                          </h1>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Main Swiper */}
-                    <div className="w-full lg:w-[600px] relative">
-                      <Swiper
-                        navigation={{
-                          nextEl: `.swiper-button-next-${index}`,
-                          prevEl: `.swiper-button-prev-${index}`,
-                        }}
-                        modules={[Navigation, Pagination, Thumbs]}
-                        thumbs={{ swiper: localThumbsSwiper }}
-                        pagination={{
-                          clickable: true,
-                          el: `.swiper-pagination-${index}`,
-                        }}
-                        loop={false}
-                        className="w-full h-[300px] sm:h-[400px] md:h-[320px] "
-                      >
-                        {item?.img?.map((image) => (
-                          <SwiperSlide key={image.id}>
-                            <img
-                              src={image.img}
-                              className="w-full h-full object-cover "
-                              alt={`Horse ${image.id}`}
-                            />
-                          </SwiperSlide>
-                        ))}
-                        <div
-                          className={`swiper-pagination-${index} !bottom-2`}
-                        ></div>
-                        <div
-                          className={`swiper-button-next-${index} absolute top-1/2 right-0 z-10 cursor-pointer !text-black after:text-xl`}
-                        ></div>
-                        <div
-                          className={`swiper-button-prev-${index} absolute top-1/2 left-0 z-10 cursor-pointer !text-black after:text-xl`}
-                        ></div>
-                      </Swiper>
-
-                      <div
-                        className={`${
-                          item?.featured ? "bg-banner2" : "bg-[#EAEAEA]"
-                        } p-5 max-h-[90px] h-full flex flex-col rounded-bl-xl`}
-                      >
-                        <h1 className="text-[23px] font-bold">
-                          {item.price} USD
+                    >
+                      {item.featured && (
+                        <h1 className="text-base md:text-lg font-medium flex flex-col items-center gap-1">
+                          <StarBlack /> Featured
                         </h1>
-                        <p className="text-[#4E4E4E]">Guide Price</p>
-                      </div>
+                      )}
                     </div>
                   </div>
-                </div>
 
-                {/* Details Section */}
-                <div className="">
-                  <div className="mt-3.5 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1">
-                        <LocationIcon />
-                        <Title18>{item.location}</Title18>
-                      </div>
-                    </div>
-                    <Title30>{item.name}</Title30>
-                    <Title18 className="flex flex-wrap items-center gap-1.5">
-                      <span>{item.category}</span>,<span>{item.age}</span>,
-                      <span>{item.height}</span>,<span>{item.color}</span>
-                    </Title18>
-                    <p className="text-secondary">{item.description}</p>
-                    <div className="flex items-center justify-between w-full">
-                      <Link to='/proffesional-details' className="bg-black text-white px-20 py-2 rounded-full">
-                        View Details
-                      </Link>
-                      <button className="flex gap-1 text-black bg-[#F5F5F5] justify-center items-center px-3.5 py-1.5 font-medium rounded-full">
-                        <BlackHeart />
-                        Save
-                      </button>
+                  {/* Main Swiper - Takes remaining width */}
+
+
+                  <div className="w-full lg:w-[80%] relative">
+                    <Swiper
+                      navigation={{
+                        nextEl: `.swiper-button-next-${index}`,
+                        prevEl: `.swiper-button-prev-${index}`,
+                      }}
+                      modules={[Navigation, Pagination, Thumbs]}
+                      thumbs={{ swiper: localThumbsSwiper }}
+                      pagination={{
+                        clickable: true,
+                        el: `.swiper-pagination-${index}`,
+                      }}
+                      loop={false}
+                      className="w-full h-[300px] sm:h-[350px] md:h-[320px]"
+                    >
+                      {item?.img?.map((image) => (
+                        <SwiperSlide key={image.id}>
+                          <img
+                            src={image.img}
+                            className="w-full h-full object-cover"
+                            alt={`Horse ${image.id}`}
+                          />
+                        </SwiperSlide>
+                      ))}
+                      <div
+                        className={`swiper-pagination-${index} !bottom-2`}
+                      ></div>
+                      <div
+                        className={`swiper-button-next-${index} absolute top-1/2 right-0 z-10 cursor-pointer !text-black after:text-xl`}
+                      ></div>
+                      <div
+                        className={`swiper-button-prev-${index} absolute top-1/2 left-0 z-10 cursor-pointer !text-black after:text-xl`}
+                      ></div>
+                    </Swiper>
+
+                    <div
+                      className={`${item?.featured ? "bg-banner2" : "bg-[#EAEAEA]"
+                        } p-4 md:p-5 max-h-[90px] h-full flex flex-col rounded-bl-xl`}
+                    >
+                      <h1 className="text-xl md:text-2xl font-bold">
+                        {item.price} USD
+                      </h1>
+                      <p className="text-[#4E4E4E] text-sm md:text-base">Guide Price</p>
                     </div>
                   </div>
                 </div>
               </div>
+
+              {/* Details Section */}
+              <div className="w-full xl:w-[45%] min-w-0">
+                <div className="mt-3.5 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1">
+                      <LocationIcon />
+                      <Title18 className="truncate">{item.location}</Title18>
+                    </div>
+                  </div>
+                  <Title30 className="text-xl md:text-2xl lg:text-3xl ">{item.name}</Title30>
+                  <Title18 className="flex flex-wrap items-center gap-1.5 text-base md:text-lg">
+                    <span className="truncate">{item.category}</span>,
+                    <span className="truncate">{item.age}</span>,
+                    <span className="truncate">{item.height}</span>,
+                    <span className="truncate">{item.color}</span>
+                  </Title18>
+                  <p className="text-secondary text-sm md:text-base line-clamp-3">
+                    {item.description}
+                  </p>
+                  <div className="flex flex-col sm:flex-row items-center justify-between w-full gap-3 mt-4">
+                    <Link
+                      to='/proffesional-details'
+                      className="bg-black text-white px-6 sm:px-8 md:px-12 py-2 rounded-full text-sm md:text-base w-full sm:w-auto text-center"
+                    >
+                      View Details
+                    </Link>
+                    <button className="flex gap-1 text-black bg-[#F5F5F5] justify-center items-center px-4 py-2 font-medium rounded-full text-sm md:text-base w-full sm:w-auto">
+                      <BlackHeart />
+                      Save
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
 
           );
         })}

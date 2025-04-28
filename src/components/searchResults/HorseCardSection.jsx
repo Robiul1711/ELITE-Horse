@@ -159,7 +159,7 @@ const HorseCardSection = () => {
                         <Title18 className="truncate">{item.location}</Title18>
                       </div>
                     </div>
-                    <Title30 className="text-xl md:text-2xl lg:text-3xl truncate">{item.name}</Title30>
+                    <Title30 className="text-xl md:text-2xl lg:text-3xl ">{item.name}</Title30>
                     <Title18 className="flex flex-wrap items-center gap-1.5 text-base md:text-lg">
                       <span className="truncate">{item.category}</span>,
                       <span className="truncate">{item.age}</span>,
