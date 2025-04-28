@@ -56,7 +56,7 @@ const DashNavbar = () => {
         className="flex  gap-4 lg:gap-6"
       >
         <div className=" flex sm:flex-row flex-col items-center gap-2 w-full">
-          <div className="w-full !text-primary border-[1px] border-[#BABABA]  p-1  rounded-lg bg-white">
+          <div className="w-full !text-primary border-[1px] border-[#BABABA]  py-1 px-4  rounded-lg bg-white">
             <Select
               showSearch
               placeholder="Horses for sale"
@@ -65,7 +65,6 @@ const DashNavbar = () => {
               filterOption={(input, option) =>
                 option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
               }
-              className="w-full !border-none !text-black !ring-0  custom-select-placeholder  custom-white-select"
             >
               {horses_for_sale?.map((city) => (
                 <Option key={city.value} value={city.value}>
@@ -74,7 +73,7 @@ const DashNavbar = () => {
               ))}
             </Select>
           </div>
-          <div className="w-full !text-primary border-[1px] border-[#BABABA] p-1  rounded-lg bg-white custom-white-select">
+          <div className="w-full !text-primary border-[1px] border-[#BABABA] py-1 px-4   rounded-lg bg-white custom-white-select">
             <Select
               showSearch
               placeholder="Discipline"
@@ -83,7 +82,7 @@ const DashNavbar = () => {
               filterOption={(input, option) =>
                 option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
               }
-              className="w-full !border-none !text-black !ring-0  custom-select-placeholder "
+              className=""
             >
               {discipline.map((city) => (
                 <Option key={city.value} value={city.value}>
