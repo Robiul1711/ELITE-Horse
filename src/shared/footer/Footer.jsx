@@ -56,31 +56,31 @@ const Footer = () => {
   };
 
   return (
-    <footer className="section-padding-x bg-[#F5F5F5] pt-24 pb-8">
-      <div className="text-[#E2E2E2] flex flex-col lg:flex-row justify-between gap-8 md:gap-12">
+    <footer className="section-padding-x bg-[#F5F5F5] lg:pt-24 lg:pb-8">
+      <div className="text-[#E2E2E2] flex flex-col lg:flex-row justify-between gap-8 lg:gap-12">
         {/* Left Section */}
         <div className="space-y-[30px]">
-          <div className="  -mt-4 w-[250px] h-40 object-cover -ml-10">
+          <div className="  object-cover ">
             <img
               src={footerData.logo.src}
               alt={footerData.logo.alt}
-              className={`  w-full h-full object-cover `}
+              className={`  h-8 sm:h-10 md:h-12 xlg:h-auto `}
             />
           </div>
-          <div className=" -mt-6 flex flex-col gap-6">
+          <div className="  flex flex-col gap-6">
             <Title24>{footerData.newsletter.title}</Title24>
             <Title18 className="max-w-[390px] w-full">
               {footerData.newsletter.description}
             </Title18>
             <div className="flex items-center gap-4">
               <input
-                className="p-5 text-black rounded-full border border-[#6B6B6B]"
+                className="p-2 sm:p-3 md:p-3.5 lg:p-4 text-black rounded-full border border-[#6B6B6B]"
                 type="email"
                 placeholder={footerData.newsletter.placeholder}
               />
               <Button
                 icon={<Arrow />}
-                className="bg-primary !gap-0 !p-2.5 !rounded-full flex items-center justify-center hover:rotate-45 transition-all duration-300"
+                className="bg-primary !gap-0 !p-1.5 !md:p-2.5 !rounded-full flex items-center justify-center hover:rotate-45 transition-all duration-300"
               />
             </div>
           </div>
@@ -89,13 +89,13 @@ const Footer = () => {
         {/* Dynamic Sections */}
         {footerData.sections.map((section, index) => (
           <div key={index}>
-            <h2 className="text-2xl text-primary font-semibold border-b border-gray-500 pb-2">
+            <h2 className=" sm:text-xl lg:text-2xl text-primary font-semibold border-b border-gray-500 pb-2">
               {section.title}
             </h2>
 
             {/* Links */}
             {section.links && (
-              <ul className="mt-4 space-y-1 text-[#6B6B6B] text-lg">
+              <ul className="mt-4 space-y-1 text-[#6B6B6B] text-sm sm:text-base md:text-lg">
                 {section.links.map((link, linkIndex) => (
                   <li key={linkIndex}>
                     <Link
@@ -111,7 +111,7 @@ const Footer = () => {
 
             {/* Contact Info */}
             {section.contact && (
-              <ul className="mt-4 space-y-1 text-[#6B6B6B] text-lg">
+              <ul className="mt-4 space-y-1 text-[#6B6B6B] text-sm sm:text-base md:text-lg">
                 {section.contact.map((contact, contactIndex) => (
                   <li key={contactIndex}>
                     <Link
@@ -144,7 +144,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Text */}
-      <div className="border-t border-[#6B6B6B] mt-8 md:mt-16 py-6 text-center text-[#6B6B6B] text-lg">
+      <div className="border-t border-[#6B6B6B] mt-8 md:mt-16 py-6 text-center text-[#6B6B6B] text-sm sm:text-base md:text-lg">
         {footerData.copyright}
       </div>
     </footer>

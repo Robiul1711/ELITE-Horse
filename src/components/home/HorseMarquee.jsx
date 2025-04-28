@@ -43,7 +43,7 @@ const PromoTicker = () => {
   ];
 
   return (
-    <Marquee className="py-4 bg-gray-100 text-lg font-medium text-black">
+    <Marquee className="py-8 bg-gray-100 text-lg font-medium text-black">
       {messages.map((msg, index) => (
         <span key={index} className="mx-10 whitespace-nowrap">
           {msg}

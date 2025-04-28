@@ -1,8 +1,11 @@
 import React from 'react'
+import PedigreeChart from '../proffesionalDetails/PedigreeChart'
 
 const Pedigree = () => {
   return (
-    <div>Pedigree</div>
+    <div>
+      <PedigreeChart/>
+    </div>
   )
 }
 

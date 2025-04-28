@@ -10,11 +10,11 @@ const HorseCard = ({className,slice}) => {
           {FeaturedData2.map((item) => (
         <div
         key={item.id}
-        className=" p-3 bg-[#DFDFDF] rounded-2xl  max-w-[392px] w-full"
+        className=" p-3 bg-[#DFDFDF] rounded-2xl  w-full"
         >
           {  console.log(item?.img[0].img)}
           <div className="relative">
-            <img src={item?.img[0].img} alt="" />
+            <img src={item?.img[0].img} alt="" className='w-full' />
             <button className="p-[10px] bg-[#0084FF] rounded-[8px] text-white text-lg font-medium absolute bottom-0 left-0">
               {item.title}
             </button>
@@ -31,13 +31,13 @@ const HorseCard = ({className,slice}) => {
               <Title20 className={`!font-bold`}>${item.price}</Title20>
             </div>
             <Title20>{item.name}</Title20>
-            <Title18 className={`flex items-center  gap-1.5`}>
+            <Title18 className={`flex flex-wrap lg:flex-nowrap items-center  gap-1.5`}>
               {" "}
               <span>{item.category}</span>,<span>{item.age}</span>,
               <span>{item.height}</span>,<span>{item.color}</span>
             </Title18>
             <Button
-              className={`bg-primary text-white text-lg flex items-center justify-center`}
+              className={`bg-primary !py-3 text-white text-lg flex items-center justify-center`}
               name={item.action}
             />
           </div>
