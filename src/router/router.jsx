@@ -31,7 +31,7 @@ const router = createBrowserRouter([
         path: "/elite-property-search",
         element: <Home />,
       },
-      // horse serrch
+      // horse search
       {
         path: "/elite-horse/search-results",
         element: <SearchResultsPage />,

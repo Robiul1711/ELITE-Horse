@@ -5,7 +5,7 @@ import { Mail, Phone } from "lucide-react";
 const ProfileLeft = () => {
   return (
     <div className="flex flex-col gap-[100px]">
-      <div className="flex  gap-[60px]">
+      <div className="flex flex-col items-center xxs:flex-row gap-5 xmd:gap-[60px]">
         <img src={sellerLogo} alt="" className="size-40" />
         <div className="flex flex-col gap-8">
           <div>
