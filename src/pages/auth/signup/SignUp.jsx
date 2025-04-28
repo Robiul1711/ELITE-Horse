@@ -130,7 +130,6 @@ const SignUp = () => {
                                 <p className="text-red-500 text-sm mt-1">{errors?.confirm_password?.message}</p>
                             )}
                         </div>
-
                         {/* Submit Button */}
                         <Link to={'/seller'}
                             type='submit'
