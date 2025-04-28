@@ -30,10 +30,13 @@ const HorseDetails = () => {
   const currencyValue = watch("currency");
 
   return (
-    <div className="px-[30px] py-6 border-[1px] border-[#BABABA] rounded-[16px] flex flex-col gap-[30px] w-full">
-      <p className="text-[26px] text-primary font-medium">Horse Details</p>
-      <div className="flex flex-col gap-6 w-full">
-        <div className=" grid grid-cols-3 gap-6 w-full">
+    <div className="px-4 sm:px-6 md:px-[30px] py-4 sm:py-6 border-[1px] border-[#BABABA] rounded-lg md:rounded-[16px] flex flex-col gap-4 sm:gap-6 w-full">
+      <p className="text-xl sm:text-2xl md:text-[26px] text-primary font-medium">
+        Horse Details
+      </p>
+      <div className="flex flex-col gap-4 sm:gap-6 w-full">
+        {/* First Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 w-full">
           <CommonInputWrapper
             label="Breed"
             type="select"
@@ -75,7 +78,8 @@ const HorseDetails = () => {
           />
         </div>
 
-        <div className=" grid grid-cols-3 gap-6">
+        {/* Second Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           <CommonInputWrapper
             label="Gender"
             type="select"
@@ -89,6 +93,7 @@ const HorseDetails = () => {
             options={listingOptions}
             setValue={setValue}
           />
+
           <CommonInputWrapper
             label="Discipline"
             type="select"
@@ -98,7 +103,7 @@ const HorseDetails = () => {
               required: "This field is required",
             }}
             errors={errors}
-            placeholder="Select Descipline"
+            placeholder="Select Discipline"
             options={listingOptions}
             setValue={setValue}
           />

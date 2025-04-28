@@ -30,10 +30,13 @@ const BasicInformation = () => {
   const currencyValue = watch("currency");
 
   return (
-    <div className="px-[30px] py-6 border-[1px] border-[#BABABA] rounded-[16px] flex flex-col gap-[30px] w-full">
-      <p className="text-[26px] text-primary font-medium">Basic Information</p>
-      <div className="flex flex-col gap-6 w-full">
-        <div className=" grid grid-cols-3 gap-6 w-full">
+    <div className="px-4 sm:px-6 md:px-[30px] py-4 sm:py-6 border-[1px] border-[#BABABA] rounded-lg md:rounded-[16px] flex flex-col gap-4 sm:gap-6 w-full">
+      <p className="text-xl sm:text-2xl md:text-[26px] text-primary font-medium">
+        Basic Information
+      </p>
+      <div className="flex flex-col gap-4 sm:gap-6 w-full">
+        {/* First Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 w-full">
           <CommonInputWrapper
             label="Title of the Ad"
             type="text"
@@ -61,12 +64,15 @@ const BasicInformation = () => {
           />
 
           {/* Price Field with Currency Selector */}
-          <div className="flex flex-col gap-3 ">
-            <div className="w-full flex items-end gap-3 justify-between">
-              <label className="text-primary text-[20px] font-medium">
+          <div className="flex flex-col gap-2 sm:gap-3">
+            <div className="w-full flex items-center sm:items-end gap-2 sm:gap-3 justify-between">
+              <label className="text-primary text-base sm:text-lg md:text-[20px] font-medium">
                 Price
               </label>
-              <input type="checkbox" {...register("isPriceNegotiable")} />
+              <div className="flex items-center gap-2">
+                <span className="text-sm whitespace-nowrap">Negotiable</span>
+                <input type="checkbox" {...register("isPriceNegotiable")} />
+              </div>
             </div>
 
             <Controller
@@ -77,10 +83,10 @@ const BasicInformation = () => {
                 validate: (value) => !isNaN(value) || "Price must be a number",
               }}
               render={({ field }) => (
-                <div className="px-6 py-[10px] rounded-[12px] flex items-center gap-2 border-[1px] border-[#BABABA] bg-[#DFDFDF]">
+                <div className="px-3 sm:px-4 md:px-6 py-2 sm:py-[8px] md:py-[10px] rounded-lg md:rounded-[12px] flex items-center gap-2 border-[1px] border-[#BABABA] bg-[#DFDFDF]">
                   <input
                     {...field}
-                    className="w-[70%] bg-transparent border-none outline-none"
+                    className="w-[70%] bg-transparent border-none outline-none text-sm sm:text-base"
                     placeholder="Price"
                     type="number"
                     onChange={(e) => {
@@ -95,8 +101,8 @@ const BasicInformation = () => {
                     render={({ field: currencyField }) => (
                       <Select
                         {...currencyField}
-                        placeholder="Select currency"
-                        style={{ width: "30%" }}
+                        placeholder="Currency"
+                        className="w-[30%] text-sm sm:text-base"
                         options={currencyOptions}
                         onChange={(value) => {
                           currencyField.onChange(value);
@@ -110,12 +116,14 @@ const BasicInformation = () => {
             />
 
             {(errors.price || errors.currency) && (
-              <div className=" flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 {errors.price && (
-                  <p className="text-red-500 text-sm">{errors.price.message}</p>
+                  <p className="text-red-500 text-xs sm:text-sm">
+                    {errors.price.message}
+                  </p>
                 )}
                 {errors.currency && (
-                  <p className="text-red-500 text-sm">
+                  <p className="text-red-500 text-xs sm:text-sm">
                     {errors.currency.message}
                   </p>
                 )}
@@ -124,7 +132,8 @@ const BasicInformation = () => {
           </div>
         </div>
 
-        <div className=" grid grid-cols-3 gap-6">
+        {/* Second Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           <CommonInputWrapper
             label="Name"
             type="text"
@@ -165,7 +174,9 @@ const BasicInformation = () => {
             placeholder="Phone Number"
           />
         </div>
-        <div className=" grid grid-cols-3 gap-6">
+
+        {/* Third Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           <CommonInputWrapper
             label="Location"
             type="text"
