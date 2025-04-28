@@ -37,7 +37,7 @@ const SwiperVideo = () => {
   };
 
   return (
-    <div className="flex flex-col lg:flex-col-reverse gap-1">
+    <div className="flex flex-col-reverse gap-1">
       {/* Thumbnail Swiper */}
       <div className="w-full h-[150px]">
         <Swiper
