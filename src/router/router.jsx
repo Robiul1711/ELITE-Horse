@@ -7,6 +7,7 @@ import Ads from "@/pages/ads/Ads";
 import Seller from "@/pages/auth/seller/Seller";
 import SignIn from "@/pages/auth/signin/SignIn";
 import SignUp from "@/pages/auth/signup/SignUp";
+import CreateNewAds from "@/pages/createNewAds/CreateNewAds";
 import Home from "@/pages/home/Home";
 import PlaceAdd from "@/pages/PlaceAdd/PlaceAdd";
 import ProffesionalDetalPage from "@/pages/proffesionalDetalPage/ProffesionalDetalPage";
@@ -51,6 +52,10 @@ const router = createBrowserRouter([
       {
         path: "/ads",
         element: <Ads/>
+      },
+      {
+        path: "/create-new-ads",
+        element: <CreateNewAds/>
       }
     ],
   },

@@ -56,25 +56,25 @@ const Footer = () => {
   };
 
   return (
-    <footer className="section-padding-x bg-[#F5F5F5] lg:pt-24 lg:pb-8">
+    <footer className="section-padding-x bg-[#F5F5F5] pt-10 lg:pt-24 ">
       <div className="text-[#E2E2E2] flex flex-col lg:flex-row justify-between gap-8 lg:gap-12">
         {/* Left Section */}
-        <div className="space-y-[30px]">
+        <div className="md:space-y-[30px] space-y-5">
           <div className="  object-cover ">
             <img
               src={footerData.logo.src}
               alt={footerData.logo.alt}
-              className={`  h-8 sm:h-10 md:h-12 xlg:h-auto `}
+              className={`  h-8 sm:h-10 md:h-12 lg:h-16`}
             />
           </div>
-          <div className="  flex flex-col gap-6">
+          <div className="  flex flex-col gap-4 lg:gap-6">
             <Title24>{footerData.newsletter.title}</Title24>
             <Title18 className="max-w-[390px] w-full">
               {footerData.newsletter.description}
             </Title18>
             <div className="flex items-center gap-4">
               <input
-                className="p-2 sm:p-3 md:p-3.5 lg:p-4 text-black rounded-full border border-[#6B6B6B]"
+                className="p-2 sm:p-2.5   text-black rounded-full border border-[#6B6B6B]"
                 type="email"
                 placeholder={footerData.newsletter.placeholder}
               />
@@ -144,7 +144,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Text */}
-      <div className="border-t border-[#6B6B6B] mt-8 md:mt-16 py-6 text-center text-[#6B6B6B] text-sm sm:text-base md:text-lg">
+      <div className="border-t border-[#6B6B6B] mt-4 sm:mt-8 md:mt-16 py-4 text-center text-[#6B6B6B] text-sm sm:text-base md:text-lg">
         {footerData.copyright}
       </div>
     </footer>

@@ -13,7 +13,7 @@ const DashboardLayout = () => {
         <div className="">
           <Sidebar />
         </div>
-        <div className="flex-1 overflow-auto p-12">
+        <div className="flex-1 overflow-auto p-5 md:p-6 lg:p-12">
           <Outlet />
         </div>
       </div>
