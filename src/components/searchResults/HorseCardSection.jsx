@@ -52,12 +52,12 @@ const HorseCardSection = () => {
 
           return (
             <div key={index} className="bg-[#DFDFDF] rounded-[24px] p-4 md:p-8">
-              <div className="flex flex-col lg:flex-row w-full gap-6">
+              <div className="flex flex-col xlg:flex-row w-full gap-6">
                 {/* Image Gallery Section */}
                 <div className="">
                   <div className="flex flex-col lg:flex-row-reverse gap-1">
                     {/* Thumbnail Swiper */}
-                    <div className="lg:w-[110px] h-[320px]">
+                    <div className="xmd:w-[20%] xlg:w-[110px] h-[320px]">
                       <Swiper
                         onSwiper={setLocalThumbsSwiper}
                         spaceBetween={10}
@@ -92,7 +92,7 @@ const HorseCardSection = () => {
                     </div>
 
                     {/* Main Swiper */}
-                    <div className="w-full lg:w-[500px] relative">
+                    <div className="xmd:w-[80%] xlg:w-[500px] relative">
                       <Swiper
                         navigation={{
                           nextEl: `.swiper-button-next-${index}`,

@@ -9,29 +9,41 @@ import React from 'react'
 
 const ProffesionalDetalPage = () => {
   return (
-    <div className='section-padding-x space-y-[110px]  pt-[50px] pb-[120px]'>
-      <div className=' w-full flex justify-between gap-6'>
-<div className='flex flex-col  w-[65%]'>
-  <SwiperVideo/>
-  <Description/>
+    <div className="section-padding-x space-y-16 xs:space-y-[80px] md:space-y-[110px] pt-[30px] xs:pt-[40px] md:pt-[50px] pb-[80px] xs:pb-[100px] md:pb-[120px]">
+      
+      {/* Main Top Section */}
+      <div className="w-full flex flex-col md:flex-row justify-between gap-8 md:gap-6">
+        
+        {/* Left Side */}
+        <div className="flex flex-col w-full md:w-[65%]">
+          <SwiperVideo />
+          <Description />
+        </div>
 
-</div>
-<div className='flex flex-col  w-[35%]'>
-  <RightDetails/>
-</div>
+        {/* Right Side */}
+        <div className="flex flex-col w-full md:w-[35%]">
+          <RightDetails />
+        </div>
 
       </div>
-<div>
-  <PedigreeChart/>
-</div>
-<div>
-  <LocationSection/>
-</div>
-<div>
-  <OtherAds/>
-</div>
+
+      {/* Pedigree */}
+      <div>
+        <PedigreeChart />
+      </div>
+
+      {/* Location */}
+      <div>
+        <LocationSection />
+      </div>
+
+      {/* Other Ads */}
+      <div>
+        <OtherAds />
+      </div>
+
     </div>
   )
 }
 
-export default ProffesionalDetalPage
+export default ProffesionalDetalPage;
