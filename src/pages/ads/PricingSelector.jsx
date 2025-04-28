@@ -14,8 +14,8 @@ const data = {
         { title: 'Premium', category: 'Luxury Horsebox', price: '$500.00' },
     ],
     Property: [
-        { title: 'Standard', category: 'Ranch Property', price: '$1,000.00' },
-        { title: 'Premium', category: 'Luxury Equestrian Property', price: '$5,000.00' },
+        { title: 'Standard', category: 'Ranch Property', price: '$1,000.0' },
+        { title: 'Premium', category: 'Luxury Equestrian Property', price: '$5,000.0' },
     ],
 };
 
