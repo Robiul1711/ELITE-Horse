@@ -16,8 +16,8 @@ const AuthNav = () => {
     >
       {/* Left Side (Socials) */}
       <div className="flex gap-3 md:gap-5">
-        <FbIcons />
-        <InstaIcons />
+        <FbIcons className="w-10 h-10 md:w-14 md:h-14" />
+        <InstaIcons className="w-10 h-10 md:w-14 md:h-14" />
       </div>
 
       {/* Center (Logo) */}

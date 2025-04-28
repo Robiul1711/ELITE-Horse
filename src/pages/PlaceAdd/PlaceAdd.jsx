@@ -58,9 +58,8 @@ const PlaceAdd = () => {
     <div className="section-padding-x flex flex-col gap-[60px] mt-10">
       <Title48 className="text-center w-full">Create new ad now</Title48>
 
-      <div>
-        <AddTabs step={step} tabs={tabs} />
-      </div>
+
+      <AddTabs step={step} tabs={tabs} />
 
       <FormProvider {...methods}>
         <form
