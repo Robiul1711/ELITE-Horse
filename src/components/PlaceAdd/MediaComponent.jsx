@@ -50,7 +50,7 @@ const MediaComponent = ({
 
   return (
     <div 
-      className="relative max-w-[377px] min-h-[200px] rounded-[10px] border-[1px] border-dashed border-[#6B6B6B] overflow-hidden cursor-pointer"
+      className="relative max-w-[377px] sm:max-w-[320px] md:max-w-[400px] min-h-[200px] sm:min-h-[180px] rounded-[10px] border-[1px] border-dashed border-[#6B6B6B] overflow-hidden cursor-pointer"
       onClick={handleContainerClick}
     >
       <input 
@@ -90,9 +90,9 @@ const MediaComponent = ({
           </button>
         </div>
       ) : (
-        <div className="w-full h-full flex flex-col gap-3 justify-center items-center p-6">
+        <div className="w-full h-full flex flex-col gap-3 justify-center items-center p-6 sm:p-4 md:p-5">
           <span>{icon}</span>
-          <p className="text-lg text-[#6B6B6B] font-normal">{title}</p>
+          <p className="text-lg text-[#6B6B6B] font-normal text-center">{title}</p>
         </div>
       )}
     </div>

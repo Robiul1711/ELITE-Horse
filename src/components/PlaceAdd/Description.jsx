@@ -30,10 +30,9 @@ const Descriptions = () => {
   const currencyValue = watch("currency");
 
   return (
-    <div className="px-[30px] py-6 border-[1px] border-[#BABABA] rounded-[16px] flex flex-col gap-[30px] w-full">
-    
-      <div className="flex flex-col gap-6 w-full">
-        <div className=" grid w-full">
+    <div className="px-4 sm:px-6 md:px-[30px] py-4 sm:py-6 border-[1px] border-[#BABABA] rounded-lg md:rounded-[16px] flex flex-col gap-4 sm:gap-6 w-full">
+      <div className="flex flex-col gap-4 sm:gap-6 w-full">
+        <div className="w-full">
           <CommonInputWrapper
             label="Description"
             type="textarea"
@@ -48,6 +47,9 @@ const Descriptions = () => {
             }}
             errors={errors}
             placeholder="Example: Desperado is a calm, professional horse trained in dressage. He has competed at Intermediate level and is perfect for an experienced rider looking to advance to Grand Prix competitions"
+            // Add these props to your CommonInputWrapper if it supports them
+            inputClassName="min-h-[120px] sm:min-h-[150px] text-sm sm:text-base"
+            labelClassName="text-base sm:text-lg md:text-xl"
           />
         </div>
       </div>
