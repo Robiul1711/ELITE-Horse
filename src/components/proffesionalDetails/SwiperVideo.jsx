@@ -82,7 +82,7 @@ const SwiperVideo = () => {
             el: '.swiper-pagination',
           }}
           loop={false}
-          className="w-full h-[600px]"
+          className="w-full xmd:h-[600px]"
           onSlideChange={(swiper) => setActiveSlide(swiper.activeIndex)}
         >
           {[1, 2, 3, 4].map((item, index) => (
