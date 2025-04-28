@@ -19,7 +19,7 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isHomePage = pathname === "/";
+  const isHomePage = (pathname === "/" || pathname==='/elite-property');
 
   const navlinks = [
     { id: 1, title: "Elite Horse", path: "/" },
