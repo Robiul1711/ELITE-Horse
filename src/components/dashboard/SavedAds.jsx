@@ -165,8 +165,8 @@ const SavedAds = () => {
             <div className="flex mt-10">
         <ReactPaginate
           breakLabel="..."
-          nextLabel={<ChevronsRight className="w-5 h-5" />}
-          previousLabel={<ChevronsLeft className="w-5 h-5" />}
+          nextLabel={<ChevronsRight className="size-5" />}
+          previousLabel={<ChevronsLeft className="size-5" />}
           pageCount={pageCount}
           pageRangeDisplayed={3}
           marginPagesDisplayed={1}
