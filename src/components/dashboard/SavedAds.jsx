@@ -31,7 +31,7 @@ const SavedAds = () => {
     
   return (
     <div>
-          <Title48 className={` mb-6`}>Saved ads</Title48>
+          <Title48 className={`mb-4 lg:mb-6`}>Saved ads</Title48>
     
           
       <div className="flex flex-col gap-5">
@@ -39,13 +39,13 @@ const SavedAds = () => {
           const [localThumbsSwiper, setLocalThumbsSwiper] = useState(null);
 
           return (
-            <div key={index} className="bg-[#DFDFDF] rounded-[24px] p-4 md:p-8">
-              <div className="flex flex-col lg:flex-row w-full gap-6">
+            <div key={index} className="bg-[#DFDFDF] rounded-[24px] w-full p-4 md:p-8">
+              <div className="flex flex-col xl:flex-row w-full gap-6">
                 {/* Image Gallery Section */}
-                <div className="">
-                  <div className="flex flex-col lg:flex-row-reverse gap-1">
+               
+                  <div className="flex w-full flex-row-reverse gap-1">
                     {/* Thumbnail Swiper */}
-                    <div className="lg:w-[110px] h-[320px]">
+                    <div className="  w-[20%]">
                       <Swiper
                         onSwiper={setLocalThumbsSwiper}
                         spaceBetween={10}
@@ -53,7 +53,7 @@ const SavedAds = () => {
                         direction="vertical"
                         watchSlidesProgress
                         freeMode
-                        className="h-full cursor-pointer"
+                        className=" cursor-pointer lg:w-[110px] h-[320px]"
                         modules={[Thumbs]}
                       >
                         {item?.img?.map((image) => (
@@ -69,7 +69,7 @@ const SavedAds = () => {
                       <div
                         className={`${
                           item.featured ? "bg-banner2" : "bg-[#EAEAEA]"
-                        } p-1 max-h-[90px] h-full flex items-center justify-center rounded-br-xl`}
+                        } p-1 max-h-[90px] w-full h-full flex items-center justify-center rounded-br-xl`}
                       >
                         {item.featured && (
                           <h1 className="text-[17px] flex font-medium">
@@ -80,7 +80,7 @@ const SavedAds = () => {
                     </div>
 
                     {/* Main Swiper */}
-                    <div className="w-full lg:w-[600px] relative">
+                    <div className=" relative w-[80%]">
                       <Swiper
                         navigation={{
                           nextEl: `.swiper-button-next-${index}`,
@@ -93,7 +93,7 @@ const SavedAds = () => {
                           el: `.swiper-pagination-${index}`,
                         }}
                         loop={false}
-                        className="w-full h-[300px] sm:h-[400px] md:h-[320px] "
+                        className="w-full  h-[300px] sm:h-[400px] md:h-[320px] "
                       >
                         {item?.img?.map((image) => (
                           <SwiperSlide key={image.id}>
@@ -118,16 +118,16 @@ const SavedAds = () => {
                       <div
                         className={`${
                           item?.featured ? "bg-banner2" : "bg-[#EAEAEA]"
-                        } p-5 max-h-[90px] h-full flex flex-col rounded-bl-xl`}
+                        } p-3 lg:p-5 max-h-[90px] h-full flex flex-col rounded-bl-xl`}
                       >
-                        <h1 className="text-[23px] font-bold">
+                        <h1 className="lg:text-[23px] font-bold">
                           {item.price} USD
                         </h1>
                         <p className="text-[#4E4E4E]">Guide Price</p>
                       </div>
                     </div>
                   </div>
-                </div>
+               
 
                 {/* Details Section */}
                 <div className="">
@@ -145,10 +145,10 @@ const SavedAds = () => {
                     </Title18>
                     <p className="text-secondary">{item.description}</p>
                     <div className="flex items-center justify-between w-full">
-                      <Link to='/proffesional-details' className="bg-black text-white px-20 py-2 rounded-full">
+                      <Link to='/proffesional-details' className="bg-black text-white px-5 lg:px-20 py-2 rounded-full">
                         View Details
                       </Link>
-                      <button className="flex gap-1 text-black bg-[#F5F5F5] justify-center items-center px-3.5 py-1.5 font-medium rounded-full">
+                      <button className="flex gap-1 text-black bg-[#F5F5F5] justify-center items-center px-3.5 lg:py-1.5 font-medium rounded-full">
                         <BlackHeart />
                         Save
                       </button>
