@@ -50,7 +50,7 @@ body {
     padding-bottom: 100px;
   }
 }
-:where(.css-dev-only-do-not-override-1v5z42l).ant-select-outlined:not(
+/* :where(.css-dev-only-do-not-override-1v5z42l).ant-select-outlined:not(
     .ant-select-customize-input
   )
   .ant-select-selector {
@@ -67,16 +67,24 @@ body {
 
 :where(.css-dev-only-do-not-override-1v5z42l).ant-select
   .ant-select-selection-placeholder {
-  color: #999;
+  color: #999 !important;
 }
 /* Remove number input arrows globally */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+} */
 
 /* Firefox */
 input[type="number"] {
-  -moz-appearance: textfield;
+  -moz-appearance: textfield !important;
+}
+
+/* In your global CSS or module */
+.custom-select .ant-select-selector {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important; 
+  border: none !important;
 }
