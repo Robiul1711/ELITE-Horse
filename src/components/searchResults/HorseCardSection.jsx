@@ -104,16 +104,11 @@ const HorseCardSection = () => {
 
                     <div className="w-full lg:w-[80%] relative">
                       <Swiper
-                        navigation={{
-                          nextEl: `.swiper-button-next-${index}`,
-                          prevEl: `.swiper-button-prev-${index}`,
-                        }}
-                        modules={[Navigation, Pagination, Thumbs]}
-                        thumbs={{ swiper: localThumbsSwiper }}
-                        pagination={{
-                          clickable: true,
-                          el: `.swiper-pagination-${index}`,
-                        }}
+                        
+                        modules={[Navigation, Thumbs]}
+                        
+                       
+                        navigation
                         loop={false}
                         className="w-full h-[300px] sm:h-[350px] md:h-[320px]"
                       >
@@ -142,7 +137,7 @@ const HorseCardSection = () => {
                           } p-4 md:p-5 max-h-[90px] h-full flex flex-col rounded-bl-xl`}
                       >
                         <h1 className="text-xl md:text-2xl font-bold">
-                          {item.price} USD
+                          {item.price} 
                         </h1>
                         <p className="text-[#4E4E4E] text-sm md:text-base">Guide Price</p>
                       </div>
