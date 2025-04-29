@@ -97,12 +97,13 @@ const CommonInputWrapper = ({
             name={register_as}
             render={({ field }) => (
               <Select
-                {...field}
-                mode={multiple ? "multiple" : undefined}
-                placeholder={placeholder}
-                style={{ width: "100%" }}
-                options={options}
-              />
+              {...field}
+              mode={multiple ? "multiple" : undefined}
+              placeholder={placeholder}
+              className="custom-select"
+              style={{ width: "100%" }}
+              options={options}
+            />
             )}
           />
         )}

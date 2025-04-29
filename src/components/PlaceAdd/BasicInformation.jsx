@@ -102,7 +102,7 @@ const BasicInformation = () => {
                       <Select
                         {...currencyField}
                         placeholder="Currency"
-                        className="w-[30%] text-sm sm:text-base"
+                        className="w-[30%] text-sm sm:text-base custom-select"
                         options={currencyOptions}
                         onChange={(value) => {
                           currencyField.onChange(value);

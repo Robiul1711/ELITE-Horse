@@ -63,11 +63,12 @@ const SearchArea = () => {
               showSearch
               placeholder="Horses for sale"
               optionFilterProp="children"
+              
               // onChange={handleCityChange}
               filterOption={(input, option) =>
                 option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
               }
-              className="w-full !border-none !text-black !ring-0  custom-select-placeholder  custom-white-select"
+              className="w-full !border-none !text-black !ring-0  custom-select-placeholder  custom-white-select custom-select"
             >
               {horses_for_sale?.map((city) => (
                 <Option key={city.value} value={city.value}>
@@ -76,7 +77,7 @@ const SearchArea = () => {
               ))}
             </Select>
           </div>
-          <div className="w-full !text-primary border-[1px] border-[#BABABA] p-1   rounded-lg bg-white custom-white-select">
+          <div className="w-full !text-primary border-[1px] border-[#BABABA] p-1   rounded-lg bg-white custom-white-select ">
             <Select
               showSearch
               placeholder="Discipline"
@@ -85,7 +86,7 @@ const SearchArea = () => {
               filterOption={(input, option) =>
                 option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
               }
-              className="w-full !border-none !text-black !ring-0  custom-select-placeholder "
+              className="w-full !border-none !text-black !ring-0  custom-select-placeholder custom-select "
             >
               {discipline.map((city) => (
                 <Option key={city.value} value={city.value}>

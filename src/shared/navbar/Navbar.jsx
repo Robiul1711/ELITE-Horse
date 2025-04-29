@@ -19,7 +19,7 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isHomePage = (pathname === "/" || pathname==='/elite-property');
+  const isHomePage = pathname === "/" || pathname === "/elite-property";
 
   const navlinks = [
     { id: 1, title: "Elite Horse", path: "/" },
@@ -76,7 +76,11 @@ const Navbar = () => {
           </span>
           <Title18 className="text-white">Saved</Title18>
         </Link>
-        <Button path={`/signin`} className="hidden xs:block lg:px-[60px] px-5 bg-primary" name="Log In" />
+        <Button
+          path={`/signin`}
+          className="hidden xs:block lg:px-[60px] px-5 bg-primary"
+          name="Log In"
+        />
 
         {/* Mobile Menu Icon */}
         <button
@@ -121,7 +125,11 @@ const Navbar = () => {
           <Title18 className="text-white">Saved</Title18>
         </Link>
 
-        <Button path={"/signin"} className="hidden xs:block px-5 " name="Log In" />
+        <Button
+          path={"/signin"}
+          className="hidden xs:block px-5 "
+          name="Log In"
+        />
       </div>
 
       {/* Dark Overlay when sidebar open */}
