@@ -1,5 +1,6 @@
 import { Title48 } from "@/components/common/Title";
 import AddTabs from "@/components/PlaceAdd/AddTabs";
+import AllForm from "@/components/PlaceAdd/AllForm";
 import BasicInformation from "@/components/PlaceAdd/BasicInformation";
 import Description from "@/components/PlaceAdd/Description";
 import Document from "@/components/PlaceAdd/Document";
@@ -39,7 +40,7 @@ const PlaceAdd = () => {
   const [step, setStep] = useState(1);
 
   const handleNext = () => {
-    if (step < 6) {
+    if (step < 7) {
       methods.trigger().then((isValid) => {
         if (isValid) {
           setStep((prev) => prev + 1);
@@ -83,6 +84,7 @@ const PlaceAdd = () => {
               </>
             )}
             {step === 6 && <Document />}
+            {step === 7 && <AllForm/>}
           </div>
 
           <div className="flex w-full justify-end items-center gap-4">
@@ -96,11 +98,11 @@ const PlaceAdd = () => {
               </button>
             )}
             <button
-              type={step === 6 ? "submit" : "button"}
+              type={step === 7 ? "submit" : "button"}
               className="px-8 py-[10px] rounded-[100px] bg-primary text-[#FFF] text-[20px] font-medium"
               onClick={handleNext}
             >
-              {step === 6 ? "Submit" : "Next"}
+              {step === 7 ? "Submit" : "Next"}
             </button>
           </div>
         </form>
