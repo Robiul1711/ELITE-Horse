@@ -31,11 +31,11 @@ const HorseCard = ({className,slice}) => {
               <Title20 className={`!font-bold`}>${item.price}</Title20>
             </div>
             <Title20>{item.name}</Title20>
-            <Title18 className={`flex flex-wrap lg:flex-nowrap items-center  gap-1.5`}>
+            <p className={`flex flex-wrap  lg:text-[12px] xlg:text-lg items-center  gap-1.5 text-secondary`}>
               {" "}
               <span>{item.category}</span>,<span>{item.age}</span>,
               <span>{item.height}</span>,<span>{item.color}</span>
-            </Title18>
+            </p>
             <Button
               className={`bg-primary !py-3 text-white text-lg flex items-center justify-center`}
               name={item.action}
