@@ -292,9 +292,9 @@ export const ServiceData = [
     id: 2,
     img: service2,
     icon: <Arrow />,
-    title: "For Elite Buyers",
+    title: "For Buyers",
     description:
-      "For those who demand the best. At Elite, we connect you with top-tier horses and trusted sellers. Whether you're looking for a competitive partner or your next champion, discover a curated selection of quality horses—quickly and easily.",
+      "Elite Horse Market connects ambitious riders with quality horses and trusted sellers. Whether you're looking for a proven performer or a future talent, our curated search experience helps you find the right match — quickly, confidently, and with complete focus on competition horses..",
   },
 ];
 
