@@ -76,7 +76,7 @@ const Navbar = () => {
           </span>
           <Title18 className="text-white">Saved</Title18>
         </Link>
-        <Button className="hidden xs:block lg:px-[60px] px-5 bg-primary" name="Log In" />
+        <Button path={`/signin`} className="hidden xs:block lg:px-[60px] px-5 bg-primary" name="Log In" />
 
         {/* Mobile Menu Icon */}
         <button

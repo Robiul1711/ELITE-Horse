@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 const Button = ({ name, icon, className, path }) => {
+  console.log(path)
   return (
     <Link
       to={path}
