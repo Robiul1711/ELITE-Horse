@@ -186,24 +186,26 @@ const HorseCardSection = () => {
 
       {/* Pagination */}
       <div className="flex mt-10 justify-center">
-        <ReactPaginate
+      <ReactPaginate
           breakLabel="..."
           nextLabel={<ChevronsRight className="w-5 h-5" />}
           previousLabel={<ChevronsLeft className="w-5 h-5" />}
-          pageCount={pageCount}
+          pageCount={5}
           pageRangeDisplayed={3}
-          marginPagesDisplayed={1}
-          onPageChange={changePage}
-          containerClassName="flex items-center gap-1 md:gap-3 flex-wrap justify-center"
-          previousClassName="px-2 md:px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-black rounded-md cursor-pointer hover:bg-gray-100"
-          nextClassName="px-2 md:px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-black rounded-md cursor-pointer hover:bg-gray-100"
-          activeClassName="bg-black text-white"
-          activeLinkClassName="font-bold bg-black rounded-lg text-white border-none"
-          disabledClassName="bg-none cursor-not-allowed opacity-50"
-          breakClassName="px-2 md:px-4 py-2 text-sm font-medium text-gray-700"
-          pageClassName="px-2 md:px-3 py-1 text-sm font-medium text-gray-700 bg-white border border-black rounded-md cursor-pointer hover:bg-gray-100"
+          marginPagesDisplayed={2}
+          //   onPageChange={(event) => setPage(event.selected + 1)}
+          containerClassName="flex items-center md:gap-3 gap-1 flex-wrap"
+          previousClassName="md:px-4 px-2 py-2 text-sm font-medium text-gray-700 bg-white rounded-md cursor-pointer xxs:block hidden"
+          nextClassName="md:px-4 px-2 py-2 text-sm font-medium text-gray-700 bg-white rounded-md cursor-pointer xxs:block hidden"
+          //   activeClassName="font-[700] bg-secondary rounded-lg !text-white"
+          activeLinkClassName="font-[700] bg-secondary rounded-lg text-white border-none"
+          disabledClassName="bg-none cursor-not-allowed"
+          breakClassName="md:px-4 px-2 py-2 text-sm font-medium text-gray-700"
+          pageLinkClassName=" w-[42px] h-[42px] border-[1px] border-primary flex justify-center items-center text-primary rounded-lg"
+          //   forcePage={page - 1}
         />
       </div>
+     
     </div>
   );
 };
