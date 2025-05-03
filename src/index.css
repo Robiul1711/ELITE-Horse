@@ -74,8 +74,7 @@ input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
   -webkit-appearance: none !important;
   margin: 0 !important;
-} 
-
+}
 
 input[type="number"] {
   -moz-appearance: textfield !important;
@@ -85,6 +84,12 @@ input[type="number"] {
 .custom-select .ant-select-selector {
   background-color: transparent !important;
   border: none !important;
-  box-shadow: none !important; 
+  box-shadow: none !important;
   border: none !important;
+}
+.ant-modal .ant-modal-content {
+  padding: 0px !important;
+}
+ .ant-select-selection-placeholder {
+  color: #5c5757 !important;
 }
