@@ -17,7 +17,6 @@ const Document = () => {
     const file = e.target.files?.[0];
     if (file) {
       setValue("document", file, { shouldValidate: true });
-      
     }
   };
 
@@ -26,23 +25,25 @@ const Document = () => {
     trigger("document");
   };
 
-
-
   return (
-    <div className="px-[30px] py-6 border-[1px] border-[#BABABA] rounded-[16px] flex flex-col gap-[30px] w-full">
+    <div className="px-4 py-6 border border-gray-300 rounded-xl flex flex-col gap-4 w-full sm:px-6 sm:gap-6 lg:px-8 lg:gap-8">
       <div className="flex justify-between items-center">
-        <p className="text-[26px] text-primary font-medium">Document</p>
+        <p className="text-lg text-primary font-medium sm:text-xl lg:text-2xl">
+          Document
+        </p>
       </div>
 
-      <div className="grid">
+      <div className="w-full">
         {file ? (
-          <div className="max-w-[377px] min-h-[200px] px-6 py-3 rounded-[10px] border-[1px] border-solid border-[#6B6B6B] flex flex-col gap-3 justify-between">
+          <div className="w-full max-w-md min-h-[200px] px-4 py-3 rounded-lg border border-gray-400 flex flex-col gap-3 justify-between sm:px-6">
             <div className="flex justify-between items-center">
-              <p className="text-lg font-medium truncate">{file.name}</p>
+              <p className="text-base font-medium truncate sm:text-lg">
+                {file.name}
+              </p>
               <button
                 type="button"
                 onClick={handleRemove}
-                className="text-red-500 hover:text-red-700"
+                className="text-red-500 hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50"
               >
                 Close
               </button>
@@ -53,10 +54,10 @@ const Document = () => {
                 <img
                   src={URL.createObjectURL(file)}
                   alt="Preview"
-                  className="max-h-[150px] max-w-full"
+                  className="max-h-[150px] max-w-full object-contain"
                 />
               ) : (
-                <p className="text-[#6B6B6B]">PDF document preview</p>
+                <p className="text-gray-500">PDF document preview</p>
               )}
             </div>
 
@@ -67,15 +68,17 @@ const Document = () => {
         ) : (
           <label
             htmlFor="fileValue"
-            className={`max-w-[377px] cursor-pointer min-h-[200px] px-6 py-3 rounded-[10px] border-[1px] border-dashed ${
-              errors.document ? "border-red-500" : "border-[#6B6B6B]"
-            } flex flex-col gap-3 justify-center items-center`}
+            className={`w-full max-w-md cursor-pointer min-h-[200px] px-6 py-3 rounded-lg border-dashed flex flex-col gap-3 justify-center items-center ${
+              errors.document
+                ? "border-red-500 bg-red-50"
+                : "border-gray-400 hover:border-primary hover:bg-gray-50"
+            } border-2 transition-colors duration-200`}
           >
             <input
               id="fileValue"
               type="file"
               accept=".pdf, .jpeg, .jpg, .png"
-              className="hidden w-full h-full"
+              className="hidden"
               {...register("document", {
                 required: "Document is required",
                 validate: {
@@ -91,17 +94,19 @@ const Document = () => {
               })}
               onChange={handleFileChange}
             />
-            <span>
+            <span className="text-primary">
               <AddIcons />
             </span>
-            <p className="text-lg text-[#6B6B6B] font-normal text-center">
+            <p className="text-base text-gray-500 font-normal text-center sm:text-lg">
               Please upload your document (e.g., radiographs, breeding papers)
             </p>
           </label>
         )}
 
-        {(errors.document && !file) && (
-          <p className="text-red-500 text-sm mt-1">{errors.document.message}</p>
+        {errors.document && !file && (
+          <p className="text-red-500 text-sm mt-1 sm:text-base">
+            {errors.document.message}
+          </p>
         )}
       </div>
     </div>

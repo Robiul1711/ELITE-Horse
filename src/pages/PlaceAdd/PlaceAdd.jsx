@@ -56,7 +56,7 @@ const PlaceAdd = () => {
   };
 
   return (
-    <div className="section-padding-x flex flex-col gap-[60px] mt-10">
+    <div className="section-padding-x flex flex-col lg:gap-[60px] gap-6 my-10">
       <Title48 className="text-center w-full">Create new ad now</Title48>
 
       <AddTabs step={step} tabs={tabs} />
@@ -64,9 +64,9 @@ const PlaceAdd = () => {
       <FormProvider {...methods}>
         <form
           onSubmit={methods.handleSubmit(onSubmit)}
-          className="flex flex-col gap-10"
+          className="flex flex-col lg:gap-10 gap-5"
         >
-          <div>
+          <div className="">
             {step === 1 && <BasicInformation />}
             {step === 2 && <HorseDetails />}
             {step === 3 && <Description />}
@@ -90,7 +90,7 @@ const PlaceAdd = () => {
             {step > 1 && (
               <button
                 type="button"
-                className="px-8 py-[10px] rounded-[100px] border-[1px] border-primary bg-[#F5F5F5] text-primary text-[20px] font-medium"
+                className="lg:px-8 px-4 lg:py-[10px] py-2 rounded-[100px] border-[1px] border-primary bg-[#F5F5F5] text-primary lg:text-[20px] text-base font-medium"
                 onClick={handlePrev}
               >
                 Back
@@ -98,7 +98,7 @@ const PlaceAdd = () => {
             )}
             <button
               type={step === 7 ? "submit" : "button"}
-              className="px-8 py-[10px] rounded-[100px] bg-primary text-[#FFF] text-[20px] font-medium"
+              className="lg:px-8 px-4 lg:py-[10px] py-2 rounded-[100px] bg-primary text-[#FFF] lg:text-[20px] text-base font-medium"
               onClick={handleNext}
             >
               {step === 7 ? "Submit" : "Next"}
