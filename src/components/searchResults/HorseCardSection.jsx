@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Title18, Title30, Title48 } from "../common/Title";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Thumbs } from "swiper/modules";
+import { FreeMode, Navigation, Pagination, Thumbs } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -14,17 +14,13 @@ import BlackHeart from "../common/icons/BlackHeart";
 import StarBlack from "../common/icons/StarBlack";
 import { Link } from "react-router-dom";
 import SaveSearch from "./SaveSearch";
+import CameraIcon from "../common/icons/CameraIcon";
+import GalleryIcon from "../common/icons/GalleryIcon";
 
 const HorseCardSection = () => {
-  const [pageNumber, setPageNumber] = React.useState(0);
+  const [pageNumber, setPageNumber] = useState(0);
   const itemsPerPage = 4;
   const pagesVisited = pageNumber * itemsPerPage;
-
-  const displayItems = FeaturedData.slice(
-    pagesVisited,
-    pagesVisited + itemsPerPage
-  );
-
   const pageCount = Math.ceil(FeaturedData.length / itemsPerPage);
 
   const changePage = ({ selected }) => {
@@ -32,49 +28,41 @@ const HorseCardSection = () => {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-screen-2xl">
-      <Title48 className="mb-4 text-3xl md:text-4xl lg:text-5xl">Search Result</Title48>
+    <div className="container mx-auto xlg:px-4 py-4 lg:py-8 max-w-screen-2xl">
+      <Title48 className="lg:mb-4 text-3xl md:text-4xl lg:text-5xl">Search Result</Title48>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <Title18 className="text-base md:text-lg">
-          Showing {pagesVisited + 1}-
-          {Math.min(pagesVisited + itemsPerPage, FeaturedData.length)} of{" "}
-          {FeaturedData.length} results
+          Showing {pagesVisited + 1}-{Math.min(pagesVisited + itemsPerPage, FeaturedData.length)} of {FeaturedData.length} results
         </Title18>
         <SaveSearch />
       </div>
 
       <div className="flex flex-col gap-5">
-        {displayItems.map((item, index) => {
+        {FeaturedData.slice(pagesVisited, pagesVisited + itemsPerPage).map((item, index) => {
+          const [currentSlide, setCurrentSlide] = useState(1);
+          const [totalSlides, setTotalSlides] = useState(0);
           const [localThumbsSwiper, setLocalThumbsSwiper] = useState(null);
 
           return (
             <div key={index} className="bg-[#DFDFDF] rounded-3xl p-4 md:p-6 lg:p-8">
               <div className="flex flex-col xl:flex-row w-full gap-6">
-                {/* Image Gallery Section - Now takes full width in column layout */}
+                {/* Image Gallery Section */}
                 <div className="w-full xl:w-[55%]">
-                  <div className="flex flex-col-reverse lg:flex-row-reverse gap-1 h-full">
+                  <div className="flex flex-col-reverse lg:flex-row-reverse gap-1">
                     {/* Thumbnail Swiper */}
-                    <div className="w-full lg:w-[20%]   lg:h-[320px]">
+                    <div className="w-full lg:w-[20%]  ">
                       <Swiper
                         onSwiper={setLocalThumbsSwiper}
+                        loop={true}
                         spaceBetween={10}
                         slidesPerView={3}
-
-                        watchSlidesProgress
-                        freeMode
-                        className="h-full cursor-pointer"
-                        modules={[Thumbs]}
+                        freeMode={true}
+                        watchSlidesProgress={true}
+                        className="h-full cursor-pointer lg:h-[320px]"
+                        modules={[FreeMode, Navigation, Thumbs]}
                         breakpoints={{
-                          // When the screen width is smaller than 768px (on small screens)
-                          768: {
-                            direction: 'horizontal',  // Change to horizontal for smaller screens
-                            slidesPerView: 3,         // Keep 3 slides visible
-                          },
-
-                          1024: {
-                            direction: 'vertical',  // Change to horizontal for smaller screens
-                            slidesPerView: 3,         // Keep 3 slides visible
-                          },
+                          768: { direction: "horizontal", slidesPerView: 3 },
+                          1024: { direction: "vertical", slidesPerView: 3 },
                         }}
                       >
                         {item?.img?.map((image) => (
@@ -87,30 +75,28 @@ const HorseCardSection = () => {
                           </SwiperSlide>
                         ))}
                       </Swiper>
-                      <div
-                        className={`${item.featured ? "bg-banner2" : "bg-[#EAEAEA]"
-                          } p-1 max-h-[90px] h-full flex items-center justify-center rounded-br-xl`}
-                      >
-                        {item.featured && (
-                          <h1 className="text-base md:text-lg font-medium flex flex-col items-center gap-1">
-                            <StarBlack /> Featured
-                          </h1>
-                        )}
-                      </div>
                     </div>
 
-                    {/* Main Swiper - Takes remaining width */}
-
-
-                    <div className="w-full lg:w-[80%] relative">
+                    {/* Main Swiper */}
+                    <div className="w-full lg:w-[80%]  relative">
                       <Swiper
-                        
-                        modules={[Navigation, Thumbs]}
-                        
-                       
-                        navigation
+                        thumbs={{ swiper: localThumbsSwiper }}
+                        modules={[FreeMode, Navigation, Thumbs, Pagination]}
+                        navigation={{
+                          nextEl: `.swiper-button-next-${index}`,
+                          prevEl: `.swiper-button-prev-${index}`,
+                        }}
+                        pagination={{
+                          el: `.swiper-pagination-${index}`,
+                          clickable: true,
+                        }}
                         loop={false}
-                        className="w-full h-[300px] sm:h-[350px] md:h-[320px]"
+                        className="w-full   lg:h-[320px]"
+                        onSlideChange={(swiper) => setCurrentSlide(swiper.realIndex + 1)}
+                        onInit={(swiper) => {
+                          setCurrentSlide(1);
+                          setTotalSlides(swiper.slides.length);
+                        }}
                       >
                         {item?.img?.map((image) => (
                           <SwiperSlide key={image.id}>
@@ -121,25 +107,41 @@ const HorseCardSection = () => {
                             />
                           </SwiperSlide>
                         ))}
-                        <div
-                          className={`swiper-pagination-${index} !bottom-2`}
-                        ></div>
-                        <div
-                          className={`swiper-button-next-${index} absolute top-1/2 right-0 z-10 cursor-pointer !text-black after:text-xl`}
-                        ></div>
-                        <div
-                          className={`swiper-button-prev-${index} absolute top-1/2 left-0 z-10 cursor-pointer !text-black after:text-xl`}
-                        ></div>
+                        <div className={`swiper-pagination swiper-pagination-${index} !bottom-2`}></div>
                       </Swiper>
 
-                      <div
-                        className={`${item?.featured ? "bg-banner2" : "bg-[#EAEAEA]"
-                          } p-4 md:p-5 max-h-[90px] h-full flex flex-col rounded-bl-xl`}
-                      >
-                        <h1 className="text-xl md:text-2xl font-bold">
-                          {item.price} 
-                        </h1>
+                      {/* Dynamic Image Counter */}
+                      <div className="px-2 py-1 bg-black z-50 absolute flex top-0 left-0">
+                        <CameraIcon />
+                        <span className="mx-2 w-px bg-white h-auto"></span>
+                        <div className="flex items-center gap-2">
+                          <GalleryIcon />
+                          <p className="text-white">
+                            {currentSlide}/{item?.img?.length}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Navigation Buttons */}
+                      <div className={`swiper-button-next swiper-button-next-${index} !w-10 !h-10 !right-2 after:!text-xl after:!text-white`}></div>
+                      <div className={`swiper-button-prev swiper-button-prev-${index} !w-10 !h-10 !left-2 after:!text-xl after:!text-white`}></div>
+                    </div>
+                  </div>
+
+                  <div className={`${item?.featured ? "bg-banner2" : "bg-[#EAEAEA]"} p-4 md:p-5 max-h-[90px] flex flex-col rounded-b-xl`}>
+                    <div className="flex justify-between items-center">
+                      <div>
+                        <h1 className="text-xl md:text-2xl font-bold">{item.price}</h1>
                         <p className="text-[#4E4E4E] text-sm md:text-base">Guide Price</p>
+                      </div>
+                      <div className="flex-wrap sm:flex items-center gap-10">
+                        <div>
+                          <p className="md:text-lg font-semibold">Advert Id - 2258</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <StarBlack />
+                          <span className="md:text-lg font-semibold">Featured</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -154,19 +156,17 @@ const HorseCardSection = () => {
                         <Title18 className="truncate">{item.location}</Title18>
                       </div>
                     </div>
-                    <Title30 className="text-xl md:text-2xl lg:text-3xl ">{item.name}</Title30>
+                    <Title30 className="text-xl md:text-2xl lg:text-3xl">{item.name}</Title30>
                     <Title18 className="flex flex-wrap items-center gap-1.5 text-base md:text-lg">
                       <span className="truncate">{item.category}</span>,
                       <span className="truncate">{item.age}</span>,
                       <span className="truncate">{item.height}</span>,
                       <span className="truncate">{item.color}</span>
                     </Title18>
-                    <p className="text-secondary text-sm md:text-base line-clamp-3">
-                      {item.description}
-                    </p>
+                    <p className="text-secondary text-sm md:text-base line-clamp-3">{item.description}</p>
                     <div className="flex flex-col sm:flex-row items-center justify-between w-full gap-3 mt-4">
                       <Link
-                        to='/proffesional-details'
+                        to="/proffesional-details"
                         className="bg-black text-white px-6 sm:px-8 md:px-12 py-2 rounded-full text-sm md:text-base w-full sm:w-auto text-center"
                       >
                         View Details
@@ -195,12 +195,13 @@ const HorseCardSection = () => {
           marginPagesDisplayed={1}
           onPageChange={changePage}
           containerClassName="flex items-center gap-1 md:gap-3 flex-wrap justify-center"
-          previousClassName="px-2 md:px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-black rounded-md cursor-pointer"
-          nextClassName="px-2 md:px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-black rounded-md cursor-pointer"
+          previousClassName="px-2 md:px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-black rounded-md cursor-pointer hover:bg-gray-100"
+          nextClassName="px-2 md:px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-black rounded-md cursor-pointer hover:bg-gray-100"
+          activeClassName="bg-black text-white"
           activeLinkClassName="font-bold bg-black rounded-lg text-white border-none"
           disabledClassName="bg-none cursor-not-allowed opacity-50"
           breakClassName="px-2 md:px-4 py-2 text-sm font-medium text-gray-700"
-          pageLinkClassName="w-8 h-8 md:w-10 md:h-10 border border-primary flex justify-center items-center text-primary rounded-lg text-sm md:text-base"
+          pageClassName="px-2 md:px-3 py-1 text-sm font-medium text-gray-700 bg-white border border-black rounded-md cursor-pointer hover:bg-gray-100"
         />
       </div>
     </div>

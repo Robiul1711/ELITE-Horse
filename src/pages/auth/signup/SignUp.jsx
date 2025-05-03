@@ -129,7 +129,7 @@ const SignUp = () => {
                             {errors.confirm_password && (
                                 <p className="text-red-500 text-sm mt-1">{errors?.confirm_password?.message}</p>
                             )}
-                        </div>
+                        </div>git 
                         {/* Submit Button */}
                         <Link to={'/seller'}
                             type='submit'
