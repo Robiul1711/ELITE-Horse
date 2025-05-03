@@ -14,7 +14,7 @@ const SearchResultsPage = () => {
         onClick={() => setFilterOpen(false)}
       ></div>
 
-      <div className="min-h-screen flex gap-6 w-full section-padding-x py-[100px] relative">
+      <div className="min-h-screen flex gap-6 w-full section-padding-x py-10 lg:py-[100px] relative">
         {/* Sidebar */}
         <div
           className={`xlg:static fixed transition-all duration-300 ${FilterOpen
