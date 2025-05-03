@@ -8,33 +8,16 @@ const SearchArea = () => {
   const { handleSubmit, setValue } = useForm();
 
   const horses_for_sale = [
-    { value: "arabian", label: "Arabian" },
-    { value: "thoroughbred", label: "Thoroughbred" },
-    { value: "quarter-horse", label: "Quarter Horse" },
-    { value: "appaloosa", label: "Appaloosa" },
-    { value: "mustang", label: "Mustang" },
-    { value: "friesian", label: "Friesian" },
-    { value: "andalusian", label: "Andalusian" },
-    { value: "akhal-teke", label: "Akhal-Teke" },
-    { value: "morgan", label: "Morgan" },
-    { value: "paint-horse", label: "Paint Horse" },
+    { value: "horse_for_sale", label: "Horses For Sale" },
+    { value: "horse_for_lease", label: " Horses For Lease" },
+    { value: "foals_and_youngstock", label: "Foals & Youngstock " },
+    { value: "horseboxes_and_trailers", label: "Horseboxes & Trailers" },
   ];
 
   const discipline = [
     { value: "dressage", label: "Dressage" },
-    { value: "show-jumping", label: "Show Jumping" },
-    { value: "eventing", label: "Eventing" },
-    { value: "endurance", label: "Endurance" },
-    { value: "western-pleasure", label: "Western Pleasure" },
-    { value: "reining", label: "Reining" },
-    { value: "barrel-racing", label: "Barrel Racing" },
-    { value: "polo", label: "Polo" },
-    { value: "vaulting", label: "Vaulting" },
-    { value: "trail-riding", label: "Trail Riding" },
-    { value: "hunter", label: "Hunter" },
-    { value: "racing", label: "Racing" },
-    { value: "driving", label: "Driving" },
-    { value: "cross-country", label: "Cross Country" },
+    { value: "showjumping", label: "Showjumping" },
+    { value: "Eventing", label: "eventing" },
   ];
 
   const onSubmit = (data) => {
@@ -45,11 +28,10 @@ const SearchArea = () => {
     <div className="lg:mt-10 xl:mr-[148px] flex flex-col gap-6  xlg:w-[566px] xl:mt-[300px] xl:mb-[100px] p-4 lg:p-6 rounded-[32px] border border-fadeColor bg-gray-900 bg-opacity-40 backdrop-blur-lg">
       <div className="px-6 border-l-[1px] border-customWhite flex flex-col gap-4">
         <p className="text-customWhite text-[24px] xl:text-[30px] font-medium">
-        Find Your Competition Horse
+          Find Your Competition Horse
         </p>
         <p className="text-customWhite text-sm lg:text-base lg:leading-8 font-normal">
-        Select your preferences to find what you’re looking for.
-
+          Select your preferences to find what you’re looking for.
         </p>
       </div>
 
@@ -61,9 +43,8 @@ const SearchArea = () => {
           <div className="w-full !text-primary border-[1px] border-[#BABABA] p-1   rounded-lg bg-white">
             <Select
               showSearch
-              placeholder="Horses for sale"
+              placeholder="Category"
               optionFilterProp="children"
-              
               // onChange={handleCityChange}
               filterOption={(input, option) =>
                 option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0

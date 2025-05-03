@@ -21,11 +21,7 @@ const Navbar = () => {
 
   const isHomePage = pathname === "/" || pathname === "/elite-property";
 
-  const navlinks = [
-    { id: 1, title: "Elite Horse", path: "/" },
-    { id: 2, title: "Elite Property", path: "/elite-property" },
-    { id: 3, title: "Place an ad", path: "/place-add" },
-  ];
+;
 
   const isActive = (path) => {
     if (path === "/") {
@@ -37,7 +33,14 @@ const Navbar = () => {
     }
     return false;
   };
+   const user_subscription =false
 
+   const navlinks = [
+    { id: 1, title: "Elite Horse", path: "/" },
+    { id: 2, title: "Elite Property", path: "/elite-property" },
+    { id: 3, title: "Place an ad", path: user_subscription ? "/place-add" : "/seller" },
+
+  ]
   return (
     <header
       className={`${
