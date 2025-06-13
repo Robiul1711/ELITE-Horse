@@ -24,7 +24,7 @@ const CommonInputWrapper = ({
   const commonInputBox = ` w-full  px-6 ${
     type === "select" ? "py-2 " : "py-3 "
   } rounded-[12px] flex items-center  border-[1px] border-[#BABABA] bg-[#DFDFDF]`;
-  const commonInputField = ` w-full   text-base border-none placeholder-[#999] outline-none bg-transparent text-primary ${
+  const commonInputField = ` w-full  text-sm border-none placeholder-primary outline-none bg-transparent text-primary ${
     type === "textarea" && "h-[100px]"
   } `;
 
@@ -102,6 +102,7 @@ const CommonInputWrapper = ({
               placeholder={placeholder}
               className="custom-select"
               style={{ width: "100%" }}
+              showSearch
               options={options}
             />
             )}
