@@ -4,13 +4,13 @@ import "./index.css";
 import { RouterProvider } from "react-router-dom";
 import router from "./router/router";
 import { Toaster } from "react-hot-toast";
+import AllValueProvider from "./providers/AllValueProvider";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-          <Toaster
-  position="top-center"
-  reverseOrder={false}
-/>
-    <RouterProvider router={router} />
+    <AllValueProvider>
+      <Toaster position="top-center" reverseOrder={false} />
+      <RouterProvider router={router} />
+    </AllValueProvider>
   </StrictMode>
 );

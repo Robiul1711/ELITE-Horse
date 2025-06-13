@@ -7,18 +7,31 @@ import Document from "@/components/PlaceAdd/Document";
 import HorseDetails from "@/components/PlaceAdd/HorseDetails";
 import MediaUpload from "@/components/PlaceAdd/MediaUpload";
 import Pedigree from "@/components/PlaceAdd/Pedigree";
+import { useValue } from "@/hooks/useValue";
 import React, { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
+import PrivateAdd from "./PrivateAdd";
+import Professinal from "./Professinal";
 
 const PlaceAdd = () => {
-  const tabs = [
-    { id: 1, title: "1. Basic Information" },
-    { id: 2, title: "2. Horse Details" },
-    { id: 3, title: "3. Description" },
-    { id: 4, title: "4. Pedigree" },
-    { id: 5, title: "5. Media Upload" },
-    { id: 6, title: "6. Document" },
-  ];
+  const { cardOption, setCardOption } = useValue();
+
+  let tabs = [{ id: 1, title: "1. Basic Information" }];
+
+  if (cardOption === "professional") {
+    tabs.push({ id: 2, title: "2. Business Option" });
+    tabs.push({ id: 3, title: "3. Horse Details" });
+    tabs.push({ id: 4, title: "4. Media Upload" });
+    tabs.push({ id: 5, title: "5. Highlights" });
+    tabs.push({ id: 6, title: "6. Description" });
+    tabs.push({ id: 7, title: "7. Pedigree" });
+  } else {
+    tabs.push({ id: 2, title: "2. Horse Details" });
+    tabs.push({ id: 3, title: "3. Media Upload" });
+    tabs.push({ id: 4, title: "4. Highlights" });
+    tabs.push({ id: 5, title: "5. Description" });
+    tabs.push({ id: 6, title: "6. Pedigree" });
+  }
 
   const methods = useForm({
     mode: "onChange",
@@ -37,7 +50,7 @@ const PlaceAdd = () => {
     console.log(data);
   };
 
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(2);
 
   const handleNext = () => {
     if (step < 7) {
@@ -66,26 +79,10 @@ const PlaceAdd = () => {
           onSubmit={methods.handleSubmit(onSubmit)}
           className="flex flex-col lg:gap-10 gap-5"
         >
-          <div className="">
-            {step === 1 && <BasicInformation />}
-            {step === 2 && <HorseDetails />}
-            {step === 3 && <Description />}
-            {step === 4 && <Pedigree />}
-            {step === 5 && (
-              <>
-                <MediaUpload />
-                <input
-                  type="hidden"
-                  {...methods.register("mediaFiles", {
-                    validate: validateMediaFiles,
-                  })}
-                />
-              </>
-            )}
-            {step === 6 && <Document />}
-            {step === 7 && <AllForm />}
-          </div>
 
+          {
+            cardOption === "private" ?<PrivateAdd step={step} /> :<Professinal/>
+          }
           <div className="flex w-full justify-end items-center gap-4">
             {step > 1 && (
               <button

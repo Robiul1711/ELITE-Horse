@@ -38,7 +38,7 @@ const Navbar = () => {
    const navlinks = [
     { id: 1, title: "Elite Horse", path: "/" },
     { id: 2, title: "Elite Property", path: "/elite-property" },
-    { id: 3, title: "Place an ad", path: user_subscription ? "/place-add" : "/seller" },
+    { id: 3, title: "Place an add", path: user_subscription ? "/place-add" : "/ads" },
 
   ]
   return (

@@ -51,12 +51,12 @@ const router = createBrowserRouter([
       },
       {
         path: "/ads",
-        element: <Ads/>
+        element: <Ads />,
       },
       {
         path: "/create-new-ads",
-        element: <CreateNewAds/>
-      }
+        element: <CreateNewAds />,
+      },
     ],
   },
   {
@@ -69,7 +69,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/seller",
-    element: <Seller />
+    element: <Seller />,
   },
   {
     path: "/dashboard",
@@ -88,8 +88,7 @@ const router = createBrowserRouter([
         element: <SavedAds />,
       },
     ],
-
-  }
+  },
 ]);
 
 export default router;

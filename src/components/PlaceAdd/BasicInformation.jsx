@@ -14,10 +14,11 @@ const BasicInformation = () => {
     watch,
   } = useFormContext();
 
-  const listingOptions = [
-    { id: 1, label: "Option 1", value: "option1" },
-    { id: 2, label: "Option 2", value: "option2" },
-    { id: 3, label: "Option 3", value: "option3" },
+  const locations = [
+    { id: 1, label: "Garmen", value: "garmen" },
+    { id: 2, label: "Netharland", value: "Netharland" },
+    { id: 3, label: "United Kingdom", value: "uk" },
+    { id: 3, label: "United State", value: "us" },
   ];
 
   const currencyOptions = [
@@ -36,114 +37,43 @@ const BasicInformation = () => {
       </p>
       <div className="flex flex-col gap-4 sm:gap-6 w-full">
         {/* First Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2  gap-4 sm:gap-6 w-full">
           <CommonInputWrapper
-            label="Title of the Ad"
+            label="First Name"
             type="text"
             register={register}
-            register_as="title_add"
+            register_as="first_name"
             validationRules={{
               required: "This field is required",
             }}
             errors={errors}
-            placeholder="Title of the Ad:"
+            placeholder="First Name"
           />
-
           <CommonInputWrapper
-            label="What type of listing is this?"
-            type="select"
+            label="Last Name"
+            type="text"
             register={register}
-            register_as="listing"
+            register_as="last_name"
             validationRules={{
               required: "This field is required",
             }}
             errors={errors}
-            placeholder="Category"
-            options={listingOptions}
-            setValue={setValue}
+            placeholder="Last Name"
           />
-
-          {/* Price Field with Currency Selector */}
-          <div className="flex flex-col gap-2 sm:gap-3">
-            <div className="w-full flex items-center sm:items-end gap-2 sm:gap-3 justify-between">
-              <label className="text-primary text-base sm:text-lg md:text-[20px] font-medium">
-                Price
-              </label>
-              <div className="flex items-center gap-2">
-                <span className="text-sm whitespace-nowrap">Negotiable</span>
-                <input type="checkbox" {...register("isPriceNegotiable")} />
-              </div>
-            </div>
-
-            <Controller
-              name="price"
-              control={control}
-              rules={{
-                required: "Price is required",
-                validate: (value) => !isNaN(value) || "Price must be a number",
-              }}
-              render={({ field }) => (
-                <div className="px-3 sm:px-4 md:px-6 py-2 sm:py-[8px] md:py-[10px] rounded-lg md:rounded-[12px] flex items-center gap-2 border-[1px] border-[#BABABA] bg-[#DFDFDF]">
-                  <input
-                    {...field}
-                    className="w-[70%] bg-transparent border-none outline-none text-sm sm:text-base"
-                    placeholder="Price"
-                    type="number"
-                    onChange={(e) => {
-                      field.onChange(e.target.value);
-                      trigger("price");
-                    }}
-                  />
-                  <Controller
-                    name="currency"
-                    control={control}
-                    rules={{ required: "Currency is required" }}
-                    render={({ field: currencyField }) => (
-                      <Select
-                        {...currencyField}
-                        placeholder="Currency"
-                        className="w-[30%] text-sm sm:text-base custom-select"
-                        options={currencyOptions}
-                        onChange={(value) => {
-                          currencyField.onChange(value);
-                          trigger("currency");
-                        }}
-                      />
-                    )}
-                  />
-                </div>
-              )}
-            />
-
-            {(errors.price || errors.currency) && (
-              <div className="flex items-center gap-2">
-                {errors.price && (
-                  <p className="text-red-500 text-xs sm:text-sm">
-                    {errors.price.message}
-                  </p>
-                )}
-                {errors.currency && (
-                  <p className="text-red-500 text-xs sm:text-sm">
-                    {errors.currency.message}
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
         </div>
 
         {/* Second Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           <CommonInputWrapper
-            label="Name"
-            type="text"
+            label="Phone Number"
+            type="number"
             register={register}
-            register_as="name"
+            register_as="phone"
             validationRules={{
               required: "This field is required",
             }}
             errors={errors}
-            placeholder="Name"
+            placeholder="Phone Number"
           />
 
           <CommonInputWrapper
@@ -163,21 +93,21 @@ const BasicInformation = () => {
           />
 
           <CommonInputWrapper
-            label="Phone Number"
+            label="Whatsapp"
             type="number"
             register={register}
-            register_as={"phone"}
+            register_as={"whatsapp"}
             errors={errors}
-            validationRules={{
-              required: "Phone number is Required",
-            }}
-            placeholder="Phone Number"
+            // validationRules={{
+            //   required: "Phone number is Required",
+            // }}
+            placeholder="Whatsapp Number"
           />
         </div>
 
         {/* Third Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          <CommonInputWrapper
+          {/* <CommonInputWrapper
             label="Location"
             type="text"
             register={register}
@@ -199,20 +129,20 @@ const BasicInformation = () => {
             }}
             errors={errors}
             placeholder="City"
-          />
+          /> */}
 
           <CommonInputWrapper
-            label="Country"
+            label="Location"
             type="select"
             register={register}
-            register_as={"country"}
+            register_as={"location"}
             setValue={setValue}
             errors={errors}
             validationRules={{
-              required: "Phone number is Required",
+              required: "This field is required",
             }}
-            placeholder="Country"
-            options={listingOptions}
+            placeholder="Location"
+            options={locations}
           />
         </div>
       </div>

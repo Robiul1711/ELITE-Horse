@@ -135,11 +135,13 @@ import toast from "react-hot-toast";
 import AuthNav from "@/shared/navbar/AuthNav";
 import { Link, useNavigate } from "react-router-dom";
 import { Title30 } from "@/components/common/Title";
+import { useValue } from "@/hooks/useValue";
 
 const Seller = () => {
   const [selectedCard, setSelectedCard] = useState(null);
   const navigate = useNavigate();
-  
+  const { cardOption, setCardOption } = useValue();
+
   const {
     control,
     handleSubmit,
@@ -161,8 +163,8 @@ const Seller = () => {
       toast.error("Please select a seller type first");
       return;
     }
-    console.log("Selected seller type:", selectedCard);
-    navigate("/ads");
+    setCardOption(selectedCard);
+    navigate("/place-add");
   };
 
   const handleGetDealerOffers = () => {
@@ -221,7 +223,7 @@ const Seller = () => {
                 </li>
               </ul>
 
-              <button 
+              <button
                 onClick={handleStartAdvert}
                 className="py-2 transition-all delay-100 duration-300 bg-black hover:bg-gray-400 text-white rounded-3xl w-fit px-5"
               >
@@ -247,7 +249,9 @@ const Seller = () => {
                 <span className="w-5 h-5 rounded-full border-2 border-black flex items-center justify-center">
                   <span
                     className={`w-2.5 h-2.5 bg-black rounded-full ${
-                      selectedCard === "professional" ? "opacity-100" : "opacity-0"
+                      selectedCard === "professional"
+                        ? "opacity-100"
+                        : "opacity-0"
                     }`}
                   ></span>
                 </span>
@@ -265,11 +269,11 @@ const Seller = () => {
                 </li>
               </ul>
 
-              <button 
-                onClick={handleGetDealerOffers}
+              <button
+                onClick={handleStartAdvert}
                 className="py-2 transition-all delay-100 duration-300 bg-black hover:bg-gray-400 text-white rounded-3xl w-fit px-5"
               >
-                Get dealer offers
+                Start and Advert
               </button>
 
               <Link to={`/ads`}>See advertising prices →</Link>
