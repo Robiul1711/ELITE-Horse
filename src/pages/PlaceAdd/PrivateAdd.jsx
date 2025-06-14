@@ -1,9 +1,11 @@
-import AllForm from "@/components/PlaceAdd/AllForm";
 import BasicInformation from "@/components/PlaceAdd/BasicInformation";
-import Document from "@/components/PlaceAdd/Document";
+import Descriptions from "@/components/PlaceAdd/Description";
+import Higlights from "@/components/PlaceAdd/Higlights";
 import HorseDetails from "@/components/PlaceAdd/HorseDetails";
+import MediaUpload from "@/components/PlaceAdd/MediaUpload";
 import Pedigree from "@/components/PlaceAdd/Pedigree";
-import { Description } from "@radix-ui/react-dialog";
+import PrivateReview from "@/components/PlaceAdd/PrivateReview";
+
 import React from "react";
 
 const PrivateAdd = ({ step }) => {
@@ -11,10 +13,11 @@ const PrivateAdd = ({ step }) => {
     <div className="">
       {step === 1 && <BasicInformation />}
       {step === 2 && <HorseDetails />}
-      {step === 3 && <Description />}
-      {step === 4 && <Pedigree />}
-      {step === 6 && <Document />}
-      {step === 7 && <AllForm />}
+      {step === 3 && <MediaUpload />}
+      {step === 4 && <Higlights />}
+      {step === 5 && <Descriptions />}
+      {step === 6 && <Pedigree />}
+      {step === 7 && <PrivateReview />}
     </div>
   );
 };
