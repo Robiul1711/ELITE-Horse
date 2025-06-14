@@ -18,7 +18,7 @@ const PlaceAdd = () => {
   const { cardOption, setCardOption, chooseOption, setChooseOption } =
     useValue();
   const [totalsteps, setTotalSteps] = useState(0);
-  const [step, setStep] = useState(6);
+  const [step, setStep] = useState(1);
   const navigate = useNavigate();
 
   // Calculate tabs based on cardOption
