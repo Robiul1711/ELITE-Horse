@@ -57,7 +57,7 @@ const PlaceAdd = () => {
       setTotalSteps(7);
     }
   }, [chooseOption, cardOption, setCardOption]);
-  console.log(cardOption,totalsteps)
+  console.log(cardOption, totalsteps);
 
   const methods = useForm({
     mode: "onChange",
@@ -72,26 +72,28 @@ const PlaceAdd = () => {
 
   const onSubmit = (data) => {
     console.log(data);
+    console.log("Hi");
     navigate("/review");
   };
 
   const handleNext = () => {
-    if (step < totalsteps) {
-      methods.trigger().then((isValid) => {
-        if (isValid) {
+    methods.trigger().then((isValid) => {
+      if (isValid) {
+        if (step < totalsteps) {
           setStep((prev) => prev + 1);
           window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          // Only submit if we're on the last step and validation passed
+          methods.handleSubmit(onSubmit)();
         }
-      });
-    }
+      }
+    });
   };
 
   const handlePrev = () => {
     setStep((prev) => prev - 1);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
-  console.log(step);
 
   return (
     <div className="section-padding-x flex flex-col lg:gap-[60px] gap-6 my-10">
@@ -120,7 +122,7 @@ const PlaceAdd = () => {
               </button>
             )}
             <button
-              type={step === totalsteps ? "submit" : "button"}
+              type="button" // Always button, never submit
               className="lg:px-8 px-4 lg:py-[10px] py-2 rounded-[100px] bg-primary text-[#FFF] lg:text-[20px] text-base font-medium"
               onClick={handleNext}
             >
