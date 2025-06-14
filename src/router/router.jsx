@@ -57,6 +57,10 @@ const router = createBrowserRouter([
         path: "/create-new-ads",
         element: <CreateNewAds />,
       },
+      {
+        path: "/review",
+        element: <CreateNewAds />,
+      },
     ],
   },
   {

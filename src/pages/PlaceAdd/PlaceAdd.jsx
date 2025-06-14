@@ -8,52 +8,75 @@ import HorseDetails from "@/components/PlaceAdd/HorseDetails";
 import MediaUpload from "@/components/PlaceAdd/MediaUpload";
 import Pedigree from "@/components/PlaceAdd/Pedigree";
 import { useValue } from "@/hooks/useValue";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import PrivateAdd from "./PrivateAdd";
 import Professinal from "./Professinal";
+import { useNavigate } from "react-router-dom";
 
 const PlaceAdd = () => {
-  const { cardOption, setCardOption } = useValue();
+  const { cardOption, setCardOption, chooseOption, setChooseOption } =
+    useValue();
+  const [totalsteps, setTotalSteps] = useState(0);
+  const [step, setStep] = useState(6);
+  const navigate = useNavigate();
 
-  let tabs = [{ id: 1, title: "1. Basic Information" }];
+  // Calculate tabs based on cardOption
+  const tabs = React.useMemo(() => {
+    const baseTabs = [{ id: 1, title: "1. Basic Information" }];
 
-  if (cardOption === "professional") {
-    tabs.push({ id: 2, title: "2. Business Option" });
-    tabs.push({ id: 3, title: "3. Horse Details" });
-    tabs.push({ id: 4, title: "4. Media Upload" });
-    tabs.push({ id: 5, title: "5. Highlights" });
-    tabs.push({ id: 6, title: "6. Description" });
-    tabs.push({ id: 7, title: "7. Pedigree" });
-  } else {
-    tabs.push({ id: 2, title: "2. Horse Details" });
-    tabs.push({ id: 3, title: "3. Media Upload" });
-    tabs.push({ id: 4, title: "4. Highlights" });
-    tabs.push({ id: 5, title: "5. Description" });
-    tabs.push({ id: 6, title: "6. Pedigree" });
-  }
+    if (cardOption === "professional") {
+      baseTabs.push(
+        { id: 2, title: "2. Business Option" },
+        { id: 3, title: "3. Horse Details" },
+        { id: 4, title: "4. Media Upload" },
+        { id: 5, title: "5. Highlights" },
+        { id: 6, title: "6. Description" },
+        { id: 7, title: "7. Pedigree" }
+      );
+    } else {
+      baseTabs.push(
+        { id: 2, title: "2. Horse Details" },
+        { id: 3, title: "3. Media Upload" },
+        { id: 4, title: "4. Highlights" },
+        { id: 5, title: "5. Description" },
+        { id: 6, title: "6. Pedigree" }
+      );
+    }
+
+    return baseTabs;
+  }, [cardOption]);
+
+  // Calculate total steps when chooseOption or cardOption changes
+  useEffect(() => {
+    if (chooseOption === "Horses") {
+      const allsteps = cardOption === "professional" ? 8 : 7;
+      setTotalSteps(allsteps);
+    } else {
+      setCardOption("private");
+      setTotalSteps(7);
+    }
+  }, [chooseOption, cardOption, setCardOption]);
+  console.log(cardOption,totalsteps)
 
   const methods = useForm({
     mode: "onChange",
     reValidateMode: "onChange",
     defaultValues: {
-      mediaFiles: Array(5).fill(null),
+      photos: [],
+      video: null,
+      videoLink: "",
+      document: null,
     },
   });
 
-  const validateMediaFiles = (files) => {
-    const hasAtLeastOneImage = files?.slice(0, 4).some((file) => file !== null);
-    return hasAtLeastOneImage || "At least one image is required";
-  };
-
   const onSubmit = (data) => {
     console.log(data);
+    navigate("/review");
   };
 
-  const [step, setStep] = useState(2);
-
   const handleNext = () => {
-    if (step < 7) {
+    if (step < totalsteps) {
       methods.trigger().then((isValid) => {
         if (isValid) {
           setStep((prev) => prev + 1);
@@ -68,6 +91,8 @@ const PlaceAdd = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  console.log(step);
+
   return (
     <div className="section-padding-x flex flex-col lg:gap-[60px] gap-6 my-10">
       <Title48 className="text-center w-full">Create new ad now</Title48>
@@ -79,10 +104,11 @@ const PlaceAdd = () => {
           onSubmit={methods.handleSubmit(onSubmit)}
           className="flex flex-col lg:gap-10 gap-5"
         >
-
-          {
-            cardOption === "private" ?<PrivateAdd step={step} /> :<Professinal/>
-          }
+          {cardOption === "private" ? (
+            <PrivateAdd step={step} />
+          ) : (
+            <Professinal step={step} />
+          )}
           <div className="flex w-full justify-end items-center gap-4">
             {step > 1 && (
               <button
@@ -94,11 +120,11 @@ const PlaceAdd = () => {
               </button>
             )}
             <button
-              type={step === 7 ? "submit" : "button"}
+              type={step === totalsteps ? "submit" : "button"}
               className="lg:px-8 px-4 lg:py-[10px] py-2 rounded-[100px] bg-primary text-[#FFF] lg:text-[20px] text-base font-medium"
               onClick={handleNext}
             >
-              {step === 7 ? "Submit" : "Next"}
+              {step === totalsteps ? "Submit" : "Next"}
             </button>
           </div>
         </form>

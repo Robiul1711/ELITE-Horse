@@ -1,15 +1,13 @@
 import { Select, Space } from "antd";
-
 import React, { useEffect, useState } from "react";
 import { Controller } from "react-hook-form";
-
 import { FaEye, FaEyeSlash, FaTimes } from "react-icons/fa";
 
 const CommonInputWrapper = ({
   label = "",
   labelStar = "",
   register_as = "",
-  register = "",
+  register,
   errors = {},
   type = "",
   icon,
@@ -20,6 +18,9 @@ const CommonInputWrapper = ({
   disabled = false,
   value = "",
   multiple,
+  showLabel,
+  label2,
+  control,
 }) => {
   const commonInputBox = ` w-full  px-6 ${
     type === "select" ? "py-2 " : "py-3 "
@@ -41,16 +42,41 @@ const CommonInputWrapper = ({
   }, [register, register_as, validationRules]);
 
   return (
-    <div className="flex flex-col gap-5  w-full">
-      {label && (
-        <label
-          htmlFor={register_as}
-          className="md:text-[20px] text-base font-medium text-primary"
-        >
-          {label}{" "}
-          {labelStar && <span className="text-red-500">{labelStar}</span>}
-        </label>
-      )}
+    <div className="flex flex-col gap-5 w-full">
+      <div className="flex gap-3 items-center justify-between">
+        {label && (
+          <label
+            htmlFor={register_as}
+            className="md:text-[20px] text-base font-medium text-primary"
+          >
+            {label}{" "}
+            {labelStar && <span className="text-red-500">{labelStar}</span>}
+          </label>
+        )}
+        {showLabel && (
+          <div className="flex items-center gap-2">
+            <Controller
+              name={showLabel}
+              control={control}
+              defaultValue={false}
+              render={({ field }) => (
+                <input
+                  type="checkbox"
+                  id={showLabel}
+                  checked={field.value}
+                  onChange={(e) => field.onChange(e.target.checked)}
+                />
+              )}
+            />
+            <label
+              htmlFor={showLabel}
+              className="text-[14px] font-medium text-primary"
+            >
+              {label2}
+            </label>
+          </div>
+        )}
+      </div>
 
       <div className={commonInputBox}>
         {type === "text" && (
@@ -58,6 +84,7 @@ const CommonInputWrapper = ({
             type="text"
             defaultValue={value}
             name={register_as}
+            disabled={disabled}
             id={register_as}
             {...register(register_as, validationRules)}
             placeholder={placeholder}
@@ -97,14 +124,14 @@ const CommonInputWrapper = ({
             name={register_as}
             render={({ field }) => (
               <Select
-              {...field}
-              mode={multiple ? "multiple" : undefined}
-              placeholder={placeholder}
-              className="custom-select"
-              style={{ width: "100%" }}
-              showSearch
-              options={options}
-            />
+                {...field}
+                mode={multiple ? "multiple" : undefined}
+                placeholder={placeholder}
+                className="custom-select"
+                style={{ width: "100%" }}
+                showSearch
+                options={options}
+              />
             )}
           />
         )}
@@ -135,7 +162,7 @@ const CommonInputWrapper = ({
       </div>
 
       {errors?.[register_as] && (
-        <p className=" text-red-500 text-sm">{errors[register_as]?.message}</p>
+        <p className="text-red-500 text-sm">{errors[register_as]?.message}</p>
       )}
     </div>
   );

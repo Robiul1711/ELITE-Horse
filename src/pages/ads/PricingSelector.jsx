@@ -25,6 +25,11 @@ const data = {
     { title: "Standard", category: "Horsebox Rental", price: "$200.00" },
     { title: "Premium", category: "Luxury Horsebox", price: "$500.00" },
   ],
+  Youngstock: [
+    { title: "Basic Plan", category: "Horse Transport", price: "$150.00" },
+    { title: "Standard", category: "Horsebox Rental", price: "$200.00" },
+    { title: "Premium", category: "Luxury Horsebox", price: "$500.00" },
+  ],
   Property: [
     { title: "Standard", category: "Ranch Property", price: "$1,000.0" },
     {
